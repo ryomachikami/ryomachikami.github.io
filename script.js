@@ -41,7 +41,7 @@
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var count = 0, timer = null;
   var SVG = '<svg viewBox="0 0 160 132" width="100%" height="100%" aria-hidden="true">'
-  + '<path d="M80 58 C60 49 32 39 15 27 C7 21 7 13 15 9 C26 3 44 3 58 7 C66 9 71 11 75 13 C77 16 79 22 80 28 C81 22 83 16 85 13 C89 11 94 9 102 7 C116 3 134 3 145 9 C153 13 153 21 145 27 C128 39 100 49 80 58 Z" fill="#d9a441"/>'
+  + '<path d="M80 58 C58 50 30 40 14 28 C8 23 8 17 14 13 C30 6 55 5 74 9 C76 13 78 22 80 33 C82 22 84 13 86 9 C105 5 130 6 146 13 C152 17 152 23 146 28 C130 40 102 50 80 58 Z" fill="#d9a441"/>'
   + '<g stroke="#b9822e" stroke-width="1" opacity="0.35">'
   + '<path d="M80 55 C64 42 44 28 24 18" fill="none"/>'
   + '<path d="M80 55 C70 40 56 22 40 11" fill="none"/>'
