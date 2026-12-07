@@ -16,10 +16,17 @@
       buttons.forEach(function(b){ b.classList.remove("active"); });
       btn.classList.add("active");
       var f = btn.getAttribute("data-filter");
+      var visible = [];
       cards.forEach(function(c){
         var tags = (c.getAttribute("data-tags") || "").split(" ");
         c.hidden = !(f === "all" || tags.indexOf(f) !== -1);
+        c.classList.remove("card--centered");
+        if (!c.hidden) visible.push(c);
       });
+      // A single remaining card sits centred rather than hugging the left edge
+      if (visible.length === 1) {
+        visible[0].classList.add("card--centered");
+      }
     });
   });
   // Lightbox
