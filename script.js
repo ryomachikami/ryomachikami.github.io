@@ -40,17 +40,17 @@
   if (!name) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var count = 0, timer = null;
-  var SVG = '<svg viewBox="0 0 100 104" width="100%" height="100%" aria-hidden="true">'
-  + '<path d="M50 74 C38 70 24 63 16 51 C7 38 5 23 12 14 C19 5 34 4 44 11 C47 13 49 16 50 19 C51 16 53 13 56 11 C66 4 81 5 88 14 C95 23 93 38 84 51 C76 63 62 70 50 74 Z" fill="#d9a441"/>'
-  + '<g stroke="#b9822e" stroke-width="1.1" opacity="0.4">'
-  + '<path d="M50 71 C40 55 28 38 17 24" fill="none"/>'
-  + '<path d="M50 71 C44 52 37 32 30 15" fill="none"/>'
-  + '<path d="M50 71 C49 55 48 38 46 20" fill="none"/>'
-  + '<path d="M50 71 C51 55 52 38 54 20" fill="none"/>'
-  + '<path d="M50 71 C56 52 63 32 70 15" fill="none"/>'
-  + '<path d="M50 71 C60 55 72 38 83 24" fill="none"/>'
+  var SVG = '<svg viewBox="0 0 120 110" width="100%" height="100%" aria-hidden="true">'
+  + '<path d="M60 52 C42 45 20 37 9 27 C4 22 5 15 12 11 C20 6 32 6 42 9 C48 11 53 14 57 18 C58 19 59 21 60 23 C61 21 62 19 63 18 C67 14 72 11 78 9 C88 6 100 6 108 11 C115 15 116 22 111 27 C100 37 78 45 60 52 Z" fill="#d9a441"/>'
+  + '<g stroke="#b9822e" stroke-width="1" opacity="0.38">'
+  + '<path d="M60 50 C48 38 34 26 20 18" fill="none"/>'
+  + '<path d="M60 50 C53 36 44 22 34 12" fill="none"/>'
+  + '<path d="M60 50 C57 36 54 24 50 14" fill="none"/>'
+  + '<path d="M60 50 C63 36 66 24 70 14" fill="none"/>'
+  + '<path d="M60 50 C67 36 76 22 86 12" fill="none"/>'
+  + '<path d="M60 50 C72 38 86 26 100 18" fill="none"/>'
   + '</g>'
-  + '<path d="M50 73 C50 84 50 94 50 102" stroke="#b9822e" stroke-width="3" fill="none"/>'
+  + '<path d="M60 51 C59 68 61 88 57 106" stroke="#c08c2e" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
   + '</svg>';
   name.style.cursor = "default";
   name.addEventListener("click", function(){
