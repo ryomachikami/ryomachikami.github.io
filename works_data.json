@@ -1,0 +1,162 @@
+[
+ {
+  "slug": "cork-chair-colo",
+  "key": "colo",
+  "title": "CORK CHAIR COLO",
+  "main": "colo-main.jpg",
+  "sub": "colo-sub.jpg",
+  "tags": "furniture award",
+  "specs": [
+   [
+    "spec_category",
+    "cat_furniture",
+    null
+   ],
+   [
+    "spec_year",
+    null,
+    "2024"
+   ],
+   [
+    "spec_dimensions",
+    null,
+    "W400×H380×D350 mm"
+   ],
+   [
+    "spec_materials",
+    null,
+    "Recycle Cork"
+   ],
+   [
+    "spec_award",
+    null,
+    "JIDA AWARD 2025 SILVER"
+   ]
+  ]
+ },
+ {
+  "slug": "relief-window",
+  "key": "relief",
+  "title": "Relief Window",
+  "main": "relief-main.jpg",
+  "sub": "relief-sub.jpg",
+  "tags": "furniture award",
+  "specs": [
+   [
+    "spec_category",
+    "cat_furniture",
+    null
+   ],
+   [
+    "spec_year",
+    null,
+    "2026"
+   ],
+   [
+    "spec_dimensions",
+    null,
+    "W250×H100×D50 mm"
+   ],
+   [
+    "spec_materials",
+    null,
+    "Recycle Cork"
+   ],
+   [
+    "spec_award",
+    null,
+    "Vizcom × Corkway Challenge Finalist"
+   ]
+  ]
+ },
+ {
+  "slug": "axis-stool",
+  "key": "axis",
+  "title": "Axis Stool",
+  "main": "axis-main.jpg",
+  "sub": "axis-sub.jpg",
+  "tags": "furniture",
+  "specs": [
+   [
+    "spec_category",
+    "cat_furniture",
+    null
+   ],
+   [
+    "spec_year",
+    null,
+    "2026"
+   ],
+   [
+    "spec_dimensions",
+    null,
+    "W350×H550×D350 mm"
+   ],
+   [
+    "spec_materials",
+    null,
+    "Metal"
+   ],
+   [
+    "spec_award",
+    null,
+    "3weeks of Design Finalist"
+   ]
+  ]
+ },
+ {
+  "slug": "stock-stool",
+  "key": "stock",
+  "title": "STOCK STOOL",
+  "main": "stock-main.jpg",
+  "sub": "stock-sub.jpg",
+  "tags": "furniture",
+  "specs": [
+   [
+    "spec_category",
+    "cat_furniture",
+    null
+   ],
+   [
+    "spec_year",
+    null,
+    "2026"
+   ],
+   [
+    "spec_dimensions",
+    null,
+    "W400×H450×D250 mm"
+   ],
+   [
+    "spec_materials",
+    null,
+    "Hinoki Plywood"
+   ]
+  ]
+ },
+ {
+  "slug": "gingo",
+  "key": "gingo",
+  "title": "Gingo",
+  "main": "gingo-main.jpg",
+  "sub": "gingo-sub.jpg",
+  "tags": "object",
+  "specs": [
+   [
+    "spec_category",
+    "cat_gingo",
+    null
+   ],
+   [
+    "spec_dimensions",
+    null,
+    "W50×H50×D8 mm"
+   ],
+   [
+    "spec_materials",
+    null,
+    "Brass"
+   ]
+  ]
+ }
+]
