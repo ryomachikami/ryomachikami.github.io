@@ -1,6 +1,6 @@
 :root{
   --pad-x:5vw; --ink:#1a1a1a; --muted:#767676; --line:#e4e4e4; --bg:#ffffff;
-  --font:"Optima","Optima Nova","Fira Sans","Zen Kaku Gothic New",sans-serif;
+  --font:"Optima","Optima Nova","Fira Sans","Zen Old Mincho",serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
