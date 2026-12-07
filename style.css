@@ -12,7 +12,7 @@ img{display:block;max-width:100%}
 
 /* Header: name row, then nav left / language right */
 .site-header{display:flex;flex-wrap:wrap;align-items:center;padding:20px var(--pad-x) 10px}
-.site-header .logo{flex:1 1 100%;font-size:clamp(17px,2.4vw,22px);letter-spacing:.22em}
+.site-header .logo{flex:1 1 100%;font-size:20px;letter-spacing:.08em}
 .site-header nav{flex:1 1 100%;display:flex;align-items:center;gap:26px;margin-top:6px}
 .site-header nav a{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);height:44px;display:inline-flex;align-items:center;border-bottom:1px solid transparent}
 .site-header nav a.active{color:var(--ink);border-bottom-color:var(--ink)}
@@ -25,7 +25,7 @@ footer{padding:26px var(--pad-x);border-top:1px solid var(--line);font-size:12px
 
 /* Home */
 .home-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:62vh;gap:14px}
-.home-name{font-size:clamp(17px,2.4vw,22px);letter-spacing:.22em}
+.home-name{font-size:20px;letter-spacing:.08em}
 .home-design{font-size:clamp(17px,2.4vw,22px);font-weight:500;letter-spacing:.34em;text-indent:.34em;line-height:1.2}
 .home-words{font-size:clamp(12px,1.8vw,16px);letter-spacing:.42em;text-indent:.42em;color:var(--ink)}
 .home-main{padding-top:0}
@@ -168,7 +168,6 @@ footer{padding:26px var(--pad-x);border-top:1px solid var(--line);font-size:12px
 :lang(ja) .spec{font-size:13px}
 :lang(ja) .history{font-size:13px}
 :lang(ja) .about-name{font-size:20px}
-:lang(ja) .home-name{letter-spacing:.18em}
 
 /* Headings: Marcellus steps in where Optima is unavailable */
 .site-header .logo,.home-name,.work h1,.card-title,.about-name,.about h2,.contact h2,.notfound h1{font-family:var(--font-display)}
@@ -180,5 +179,5 @@ footer{padding:26px var(--pad-x);border-top:1px solid var(--line);font-size:12px
   .work{margin-inline:auto}
   .filters,.grid{max-width:1280px;margin-inline:auto}
   .grid .card--centered{grid-column:1/-1;justify-self:center;width:calc(50% - 13px)}
-  .home-name{text-indent:.11em}
+  .home-name{text-indent:.04em}
 }
