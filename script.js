@@ -40,17 +40,17 @@
   if (!name) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var count = 0, timer = null;
-  var SVG = '<svg viewBox="0 0 120 110" width="100%" height="100%" aria-hidden="true">'
-  + '<path d="M60 52 C42 45 20 37 9 27 C4 22 5 15 12 11 C20 6 32 6 42 9 C48 11 53 14 57 18 C58 19 59 21 60 23 C61 21 62 19 63 18 C67 14 72 11 78 9 C88 6 100 6 108 11 C115 15 116 22 111 27 C100 37 78 45 60 52 Z" fill="#d9a441"/>'
-  + '<g stroke="#b9822e" stroke-width="1" opacity="0.38">'
-  + '<path d="M60 50 C48 38 34 26 20 18" fill="none"/>'
-  + '<path d="M60 50 C53 36 44 22 34 12" fill="none"/>'
-  + '<path d="M60 50 C57 36 54 24 50 14" fill="none"/>'
-  + '<path d="M60 50 C63 36 66 24 70 14" fill="none"/>'
-  + '<path d="M60 50 C67 36 76 22 86 12" fill="none"/>'
-  + '<path d="M60 50 C72 38 86 26 100 18" fill="none"/>'
+  var SVG = '<svg viewBox="0 0 160 132" width="100%" height="100%" aria-hidden="true">'
+  + '<path d="M80 58 C60 49 32 39 15 27 C7 21 7 13 15 9 C26 3 44 3 58 7 C66 9 71 11 75 13 C77 16 79 22 80 28 C81 22 83 16 85 13 C89 11 94 9 102 7 C116 3 134 3 145 9 C153 13 153 21 145 27 C128 39 100 49 80 58 Z" fill="#d9a441"/>'
+  + '<g stroke="#b9822e" stroke-width="1" opacity="0.35">'
+  + '<path d="M80 55 C64 42 44 28 24 18" fill="none"/>'
+  + '<path d="M80 55 C70 40 56 22 40 11" fill="none"/>'
+  + '<path d="M80 55 C75 40 68 24 60 13" fill="none"/>'
+  + '<path d="M80 55 C85 40 92 24 100 13" fill="none"/>'
+  + '<path d="M80 55 C90 40 104 22 120 11" fill="none"/>'
+  + '<path d="M80 55 C96 42 116 28 136 18" fill="none"/>'
   + '</g>'
-  + '<path d="M60 51 C59 68 61 88 57 106" stroke="#c08c2e" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+  + '<path d="M80 57 C79 78 81 102 76 128" stroke="#c08c2e" stroke-width="3" fill="none" stroke-linecap="round"/>'
   + '</svg>';
   name.style.cursor = "default";
   name.addEventListener("click", function(){
@@ -63,7 +63,7 @@
       (function(i){
         var leaf = document.createElement("div");
         leaf.className = "ginkgo-leaf";
-        var size = 18 + Math.random() * 16;
+        var size = 30 + Math.random() * 18;
         leaf.style.width = size + "px";
         leaf.style.height = size + "px";
         leaf.style.left = (8 + Math.random() * 84) + "vw";
