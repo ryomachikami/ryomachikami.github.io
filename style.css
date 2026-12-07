@@ -102,3 +102,11 @@ footer{padding:26px var(--pad-x);border-top:1px solid var(--line);font-size:12px
   html{scroll-behavior:auto}
   *{animation:none!important;transition:none!important}
 }
+
+/* Mobile header: language switch sits on the same row as the name */
+@media (max-width:760px){
+  .site-header{position:relative}
+  .site-header nav{gap:18px;flex-wrap:wrap}
+  .site-header nav a{font-size:12px}
+  .lang-switch{position:absolute;top:12px;right:var(--pad-x);margin-left:0}
+}
