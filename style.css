@@ -25,10 +25,12 @@ footer{padding:26px var(--pad-x);border-top:1px solid var(--line);font-size:12px
 /* Home */
 .home-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:62vh;gap:14px}
 .home-name{font-size:clamp(17px,2.4vw,22px);letter-spacing:.22em}
-.home-design{font-size:clamp(44px,9vw,104px);font-weight:500;letter-spacing:.3em;text-indent:.3em;line-height:1.1}
+.home-design{font-size:clamp(17px,2.4vw,22px);font-weight:500;letter-spacing:.34em;text-indent:.34em;line-height:1.2}
 .home-words{font-size:clamp(12px,1.8vw,16px);letter-spacing:.42em;text-indent:.42em;color:var(--ink)}
-.view-works{margin-top:26px;font-size:12px;letter-spacing:.2em;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:3px}
-.home-hero:hover .view-works{color:var(--ink);border-bottom-color:var(--ink)}
+.home-main{padding-top:0}
+.home-langs{display:flex;gap:34px;margin-top:34px}
+.home-langs a{font-size:13px;letter-spacing:.22em;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:4px;min-height:44px;display:inline-flex;align-items:center}
+.home-langs a:hover{color:var(--ink);border-bottom-color:var(--ink)}
 .home-news{max-width:640px;margin:0 auto;padding-top:28px;border-top:1px solid var(--line)}
 .home-news h2{font-size:12px;letter-spacing:.24em;font-weight:500;margin-bottom:14px}
 .home-news ul{list-style:none}
