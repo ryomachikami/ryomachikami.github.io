@@ -155,3 +155,16 @@ footer{padding:26px var(--pad-x);border-top:1px solid var(--line);font-size:12px
   .grid{grid-template-columns:1fr 1fr;gap:40px 26px}
   .card,.card.span-0,.card.span-1,.card.span-2{grid-column:span 1;margin-top:0}
 }
+
+/* Japanese text runs slightly smaller: full-width glyphs fill the em square,
+   so at the same px size Japanese looks larger than Latin. */
+:lang(ja) body{font-size:15px}
+:lang(ja) .card-title{font-size:15px}
+:lang(ja) .work .concept{font-size:14px}
+:lang(ja) .work .desc{font-size:14px}
+:lang(ja) .about-text{font-size:14px}
+:lang(ja) .contact p{font-size:14px}
+:lang(ja) .spec{font-size:13px}
+:lang(ja) .history{font-size:13px}
+:lang(ja) .about-name{font-size:20px}
+:lang(ja) .home-name{letter-spacing:.18em}
