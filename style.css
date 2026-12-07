@@ -110,3 +110,9 @@ footer{padding:26px var(--pad-x);border-top:1px solid var(--line);font-size:12px
   .site-header nav a{font-size:12px}
   .lang-switch{position:absolute;top:12px;right:var(--pad-x);margin-left:0}
 }
+
+/* Underline sits close under the text; centred labels balanced against letter-spacing */
+.site-header nav a{height:auto;padding:12px 0 7px}
+.lang-switch a{height:auto}
+.home-langs a{min-height:0;padding:0 0 5px .22em}
+.filters button{height:auto;padding:10px 0 6px}
