@@ -12,7 +12,7 @@ img{display:block;max-width:100%}
 
 /* Header: name row, then nav left / language right */
 .site-header{display:flex;flex-wrap:wrap;align-items:center;padding:20px var(--pad-x) 10px}
-.site-header .logo{flex:1 1 100%;font-size:20px;letter-spacing:.08em}
+.site-header .logo{flex:1 1 100%;font-size:clamp(17px,2.4vw,22px);letter-spacing:.22em}
 .site-header nav{flex:1 1 100%;display:flex;align-items:center;gap:26px;margin-top:6px}
 .site-header nav a{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);height:44px;display:inline-flex;align-items:center;border-bottom:1px solid transparent}
 .site-header nav a.active{color:var(--ink);border-bottom-color:var(--ink)}
