@@ -141,3 +141,15 @@ footer{padding:26px var(--pad-x);border-top:1px solid var(--line);font-size:12px
   .lang-switch a{font-size:12px;padding:0}
   .site-header nav{order:3;flex:1 1 100%}
 }
+
+/* Easter egg: ginkgo leaves */
+.ginkgo-leaf{position:fixed;top:-40px;z-index:60;pointer-events:none;animation:ginkgo-fall linear forwards}
+@keyframes ginkgo-fall{
+  0%{transform:translateX(0) rotate(0deg);opacity:0}
+  8%{opacity:1}
+  25%{transform:translateX(18px) rotate(70deg)}
+  50%{transform:translateX(-14px) rotate(150deg)}
+  75%{transform:translateX(12px) rotate(230deg)}
+  100%{transform:translateX(-6px) rotate(320deg);top:104vh;opacity:.9}
+}
+@media (prefers-reduced-motion: reduce){ .ginkgo-leaf{display:none} }
