@@ -201,8 +201,7 @@ footer{padding:26px var(--pad-x);border-top:1px solid var(--line);font-size:12px
   .work .concept{max-width:calc((100% - var(--gap))/2);padding-left:var(--gap)}
   .work-cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:28px}
   .work-cols .desc{margin:0;padding-left:var(--gap)}
-  .work-cols .spec{grid-column:1;grid-row:1;justify-self:start;max-width:none;margin-left:var(--gap);width:auto}
-  .work-cols>div{grid-column:2;grid-row:1}
+  .work-cols .spec{max-width:none;margin-left:var(--gap);width:calc(100% - var(--gap))}
   .filters,.grid{max-width:1280px;margin-inline:auto}
   .grid .card--centered{grid-column:1/-1;justify-self:center;width:calc(50% - 13px)}
   .home-name{text-indent:.04em}
