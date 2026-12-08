@@ -194,6 +194,12 @@ footer{padding:26px var(--pad-x);border-top:1px solid var(--line);font-size:12px
   main.about,main.contact{margin-inline:auto}
   .work{max-width:1440px}
   .gallery{grid-template-columns:1fr 1fr;gap:12px}
+  .g-item{position:relative}
+  .g-item-fill img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .work .concept{max-width:calc((100% - 12px)/2)}
+  .work-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+  .work-cols .desc{margin:0}
+  .work-cols .spec{max-width:none}
   .filters,.grid{max-width:1280px;margin-inline:auto}
   .grid .card--centered{grid-column:1/-1;justify-self:center;width:calc(50% - 13px)}
   .home-name{text-indent:.04em}
