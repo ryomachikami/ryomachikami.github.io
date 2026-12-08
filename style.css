@@ -75,7 +75,8 @@ footer{padding:26px var(--pad-x);border-top:1px solid var(--line);font-size:12px
 .about-name{font-size:22px;font-weight:400;letter-spacing:.06em}
 .about-name span{font-size:16px;color:var(--muted);margin-left:10px}
 .about-role{letter-spacing:.18em;text-transform:uppercase;font-size:13px;margin-top:6px}
-.about-text{margin:12px 0;font-size:15px}
+.about-text{margin:0;font-size:15px}
+.about-role + .about-text{margin-top:12px}
 .about h2{font-size:13px;letter-spacing:.24em;font-weight:500;margin:30px 0 12px}
 .history{list-style:none;font-size:14px}
 .history li{padding:7px 0;border-top:1px solid var(--line)}
