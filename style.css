@@ -103,7 +103,7 @@ footer{padding:26px var(--pad-x);border-top:1px solid var(--line);font-size:12px
 .notfound h1{font-weight:500;letter-spacing:.2em;margin-bottom:12px}
 
 @media (max-width:760px){
-  .grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr;gap:16px}
   .card,.card.span-0,.card.span-1,.card.span-2{grid-column:span 1;margin-top:0}
   .gallery{grid-template-columns:1fr}
   .home-hero{min-height:56vh}
@@ -161,10 +161,14 @@ footer{padding:26px var(--pad-x);border-top:1px solid var(--line);font-size:12px
 @keyframes ginkgo-fall{ 0%{ transform:translate3d(0,-14vh,0) rotate(0deg); opacity:0; } 8%{ opacity:1; } 88%{ opacity:1; } 100%{ transform:translate3d(var(--drift,30px),112vh,0) rotate(var(--spin,300deg)); opacity:0; } }
 @media (prefers-reduced-motion: reduce){ .ginkgo-leaf{display:none} }
 
-/* PC Works: uniform card sizes */
+/* PC Works: tile layout, two widths, row heights aligned */
 @media (min-width:761px){
-  .grid{grid-template-columns:1fr 1fr;gap:40px 26px}
-  .card,.card.span-0,.card.span-1,.card.span-2{grid-column:span 1;margin-top:0}
+  .grid{grid-template-columns:repeat(12,1fr);gap:28px 22px}
+  .card{grid-column:span 7;margin-top:0}
+  .card.tile-a{grid-column:span 7}
+  .card.tile-a .card-media{aspect-ratio:17/9}
+  .card.tile-b{grid-column:span 5}
+  .card.tile-b .card-media{aspect-ratio:4/3}
 }
 
 /* Japanese text runs slightly smaller: full-width glyphs fill the em square,
