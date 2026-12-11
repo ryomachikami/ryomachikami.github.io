@@ -246,3 +246,6 @@ footer{padding:26px var(--pad-x);border-top:1px solid var(--line);font-size:12px
 main.work{width:100%;max-width:none;margin-inline:0;padding-left:40px;padding-right:40px}
 footer{width:100%;max-width:none;margin-inline:0;padding-left:40px;padding-right:40px}
 @media (max-width:760px){main.work,footer{padding-left:20px;padding-right:20px}}
+
+/* v37: mobile header nav matches Works filter size (13px) */
+@media (max-width:900px){.site-header nav a{font-size:13px}}
