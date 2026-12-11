@@ -216,3 +216,8 @@ footer{padding:26px var(--pad-x);border-top:1px solid var(--line);font-size:12px
 
 /* v33: entrance name is a tap target (ginkgo egg), not selectable text */
 .home-name{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:default}
+
+/* v34: entrance name at 2x its original 20px; header follows on scroll */
+.home-name{font-size:40px}
+@media (max-width:760px){.home-name{font-size:min(40px,8.5vw)}}
+.site-header{position:sticky;top:0;z-index:40;background:var(--bg)}
