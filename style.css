@@ -274,3 +274,6 @@ footer{border-top:none}
 }
 .work h1{line-height:1.15}
 .work .concept{margin-top:2px}
+
+/* v43: shared gap 8px — gallery, text columns and offsets all aligned */
+:root{--gap:8px}
