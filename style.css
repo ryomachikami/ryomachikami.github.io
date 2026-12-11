@@ -266,3 +266,11 @@ footer{border-top:none}
 
 /* v41: detail gallery gap matches mobile Works (8px) */
 .gallery{gap:8px}
+
+/* v42: PC header slightly smaller for hierarchy vs work titles; title/lead closer */
+@media (min-width:901px){
+  .site-header .logo{font-size:34px}
+  .site-header nav a,.lang-switch a{font-size:16px}
+}
+.work h1{line-height:1.15}
+.work .concept{margin-top:2px}
