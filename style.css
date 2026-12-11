@@ -263,3 +263,6 @@ footer{border-top:none}
 
 /* v40: mobile Works image gap 8px */
 @media (max-width:760px){.works-main .grid{gap:8px}}
+
+/* v41: detail gallery gap matches mobile Works (8px) */
+.gallery{gap:8px}
