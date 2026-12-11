@@ -260,3 +260,6 @@ footer{width:100%;max-width:none;margin-inline:0;padding-left:40px;padding-right
 
 /* v39: no rule above footer, matching the header */
 footer{border-top:none}
+
+/* v40: mobile Works image gap 8px */
+@media (max-width:760px){.works-main .grid{gap:8px}}
