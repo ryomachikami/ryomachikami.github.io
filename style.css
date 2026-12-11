@@ -221,3 +221,23 @@ footer{padding:26px var(--pad-x);border-top:1px solid var(--line);font-size:12px
 .home-name{font-size:40px}
 @media (max-width:760px){.home-name{font-size:min(40px,8.5vw)}}
 .site-header{position:sticky;top:0;z-index:40;background:var(--bg)}
+
+/* v35: centred entrance name; full-width header sized after layerdesign.com
+   (logo ~40px, nav ~18px, 80px bar, 40px side margins, sticky white) */
+.home-name{justify-content:center;gap:.32em}
+.site-header{max-width:none;width:100%;margin-inline:0;height:80px;padding:0 40px;flex-wrap:nowrap;align-items:center}
+.site-header .logo{flex:0 0 auto;font-size:40px;letter-spacing:.04em;line-height:1}
+.site-header nav{flex:0 0 auto;margin:0 0 0 auto;gap:44px}
+.site-header nav a{font-size:18px;letter-spacing:.02em;padding:8px 0}
+.lang-switch{margin-left:56px;gap:24px}
+.lang-switch a{font-size:18px;padding:8px 0}
+.works-main .filters{padding:0 40px}
+@media (max-width:900px){
+  .site-header{height:auto;padding:14px 20px;flex-wrap:wrap}
+  .site-header .logo{font-size:26px}
+  .site-header nav{order:3;flex:1 1 100%;margin:8px 0 0;gap:22px}
+  .site-header nav a{font-size:15px}
+  .lang-switch{margin-left:auto;gap:18px}
+  .lang-switch a{font-size:15px}
+  .works-main .filters{padding:0 20px}
+}
