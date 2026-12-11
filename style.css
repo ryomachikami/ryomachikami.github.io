@@ -257,3 +257,6 @@ footer{width:100%;max-width:none;margin-inline:0;padding-left:40px;padding-right
   .works-main .card{margin:0}
   .works-main .card-body{display:none}
 }
+
+/* v39: no rule above footer, matching the header */
+footer{border-top:none}
