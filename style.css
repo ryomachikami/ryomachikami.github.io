@@ -249,3 +249,11 @@ footer{width:100%;max-width:none;margin-inline:0;padding-left:40px;padding-right
 
 /* v37: mobile header nav matches Works filter size (13px) */
 @media (max-width:900px){.site-header nav a{font-size:13px}}
+
+/* v38: mobile Works back to pre-v31 — images only, one column, 16px gap, no captions */
+@media (max-width:760px){
+  .works-main .filters{margin-bottom:30px}
+  .works-main .grid{display:grid;grid-template-columns:1fr;gap:16px;padding:0 20px}
+  .works-main .card{margin:0}
+  .works-main .card-body{display:none}
+}
