@@ -174,11 +174,12 @@ footer{padding:26px var(--pad-x);border-top:1px solid var(--line);font-size:12px
 /* Home: Ryoma / Chikami spread to the screen edges, large serif */
 .home-main{padding:0;width:100%;max-width:none}
 .home-hero{min-height:100vh;justify-content:center;gap:0;padding:0 35px}
-.home-name{display:flex;justify-content:space-between;width:100%;font-size:clamp(44px,8.5vw,160px);line-height:1.05;letter-spacing:.02em;text-indent:0}
+.home-name{display:flex;justify-content:space-between;width:100%;font-size:clamp(56px,12vw,240px);line-height:1.05;letter-spacing:.02em;text-indent:0}
 .home-langs{margin-top:9vh}
+.home-langs a{font-size:16px}
 @media (max-width:760px){
   .home-hero{padding:0 20px}
-  .home-name{font-size:11.5vw}
+  .home-name{font-size:13vw}
 }
 /* Works: full-bleed image (60%) + text column, alternating sides */
 .works-main{width:100vw;max-width:none;margin-inline:calc(50% - 50vw);padding:10px 0 60px}
@@ -208,3 +209,7 @@ footer{padding:26px var(--pad-x);border-top:1px solid var(--line);font-size:12px
   .works-main .card-year{font-size:20px}
   .works-main .card-cat{margin-top:28px}
 }
+
+/* v32: ginkgo leaves fall behind the entrance type */
+.ginkgo-layer{z-index:0}
+.home-hero{position:relative;z-index:1}
