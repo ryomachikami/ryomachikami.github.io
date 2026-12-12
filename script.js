@@ -86,3 +86,25 @@
     if (taps >= 5) { taps = 0; fall(); }
   });
 })();
+
+/* Works parallax: images drift slightly slower than scroll */
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var imgs = Array.prototype.slice.call(document.querySelectorAll(".works-main .card-media img"));
+  if (!imgs.length) return;
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight;
+    imgs.forEach(function (img) {
+      var r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      var p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); /* -1..1 */
+      img.style.transform = "scale(1.07) translateY(" + (p * -18).toFixed(1) + "px)";
+    });
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
+})();

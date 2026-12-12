@@ -283,3 +283,7 @@ footer{border-top:none}
   .site-header .logo{font-size:22px}
   .lang-switch a{font-size:13px}
 }
+
+/* v45: subtle parallax on Works images (JS translates within the frame) */
+.works-main .card-media img{transform:scale(1.07);will-change:transform}
+@media (prefers-reduced-motion:reduce){.works-main .card-media img{transform:none}}
