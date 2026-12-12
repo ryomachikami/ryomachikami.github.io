@@ -307,3 +307,10 @@ footer{border-top:none}
 /* v48: uniform minimum line height across header items */
 .site-header .logo,.site-header nav a,.lang-switch a{line-height:1.2}
 .site-header nav a,.lang-switch a{display:inline-flex;align-items:center;min-height:28px}
+
+/* v49: language row ends align with the name's ends on Home */
+.home-hero{width:fit-content;margin-inline:auto}
+.home-name{width:auto}
+.home-langs{width:100%;justify-content:space-between;gap:0}
+.home-langs a:first-child{padding-left:.22em}
+.home-langs a:last-child{padding-right:0;margin-right:-.22em}
