@@ -297,3 +297,9 @@ footer{border-top:none}
 }
 
 @media (max-width:760px){.home-main .home-hero{min-height:100dvh}}
+
+/* v47: tighter space below mobile header items */
+@media (max-width:900px){
+  .site-header{padding-bottom:6px}
+  .site-header nav a{padding-bottom:4px}
+}
