@@ -303,3 +303,7 @@ footer{border-top:none}
   .site-header{padding-bottom:6px}
   .site-header nav a{padding-bottom:4px}
 }
+
+/* v48: uniform minimum line height across header items */
+.site-header .logo,.site-header nav a,.lang-switch a{line-height:1.2}
+.site-header nav a,.lang-switch a{display:inline-flex;align-items:center;min-height:28px}
