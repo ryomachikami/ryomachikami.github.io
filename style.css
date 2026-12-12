@@ -314,3 +314,9 @@ footer{border-top:none}
 .home-langs{width:100%;justify-content:space-between;gap:0}
 .home-langs a:first-child{padding-left:.22em}
 .home-langs a:last-child{padding-right:0;margin-right:-.22em}
+
+/* v50: mobile header bottom space back to original */
+@media (max-width:900px){
+  .site-header{padding-bottom:14px}
+  .site-header nav a{padding-bottom:8px}
+}
