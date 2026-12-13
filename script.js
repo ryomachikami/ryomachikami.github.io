@@ -24,32 +24,8 @@
         if (!c.hidden) visible.push(c);
       });
       alignWorks();
-      var label = document.querySelector(".filter-current-label");
-      if (label) label.textContent = btn.textContent;
-      closeFilterMenu();
     });
   });
-  // Collapsed filter dropdown (WOF-style)
-  var filterCurrent = document.querySelector(".filter-current");
-  var filterMenu = document.querySelector(".filter-menu");
-  function closeFilterMenu(){
-    if (filterMenu) filterMenu.hidden = true;
-    if (filterCurrent) filterCurrent.setAttribute("aria-expanded", "false");
-  }
-  if (filterCurrent && filterMenu) {
-    filterCurrent.addEventListener("click", function(e){
-      e.stopPropagation();
-      var open = filterMenu.hidden;
-      filterMenu.hidden = !open;
-      filterCurrent.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    document.addEventListener("click", function(e){
-      if (!filterMenu.contains(e.target)) closeFilterMenu();
-    });
-    document.addEventListener("keydown", function(e){
-      if (e.key === "Escape") closeFilterMenu();
-    });
-  }
   // Works List/Tile view toggle
   var viewBtns = document.querySelectorAll(".view-toggle button[data-view]");
   var worksMain = document.querySelector(".works-main");
