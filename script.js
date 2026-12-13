@@ -42,6 +42,18 @@
     b.addEventListener("click", function(){ setView(b.getAttribute("data-view")); });
   });
   try { if (localStorage.getItem("portfolio-view") === "tile") setView("tile"); } catch(e) {}
+  // Align Works filter row and card text with the HOME nav item's left edge
+  var homeLink = document.querySelector(".site-header nav a");
+  function alignWorks(){
+    if (!homeLink || !worksMain) return;
+    var x = homeLink.getBoundingClientRect().left;
+    document.documentElement.style.setProperty("--align-x", x + "px");
+  }
+  if (worksMain) {
+    alignWorks();
+    window.addEventListener("resize", alignWorks);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignWorks);
+  }
   // Lightbox
   var lb = document.querySelector(".lightbox");
   if (lb) {

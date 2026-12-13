@@ -415,3 +415,13 @@ footer{border-top:none}
   .site-header:has(.filters){padding-top:14px}
 }
 @media (min-width:761px){.works-main .card{scroll-margin-top:118px}}
+
+/* v62: ALL and card text left-aligned with HOME nav item (JS sets --align-x) */
+@media (min-width:761px){
+  .site-header .filters{padding-left:max(0px,calc(var(--align-x,40px) - 40px))}
+  .works-main:not(.is-tile) .card-body{padding-left:max(24px,calc(var(--align-x,68vw) - 68vw))}
+}
+@media (min-width:761px){
+  .site-header .filters{flex-wrap:nowrap}
+  .site-header .filters button{white-space:nowrap}
+}
