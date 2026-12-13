@@ -54,6 +54,10 @@
       navEl.style.marginLeft = Math.max(0, shift) + "px";
     } else if (navEl) { navEl.style.marginLeft = ""; }
     var navLinks = document.querySelectorAll(".site-header nav a");
+    if (navLinks.length && window.innerWidth >= 1201) {
+      var contactLeft = navLinks[navLinks.length-1].getBoundingClientRect().left;
+      document.documentElement.style.setProperty("--card-text-w", (window.innerWidth - 40 - contactLeft) + "px");
+    }
     if (lang && navLinks.length) {
       var contactRight = navLinks[navLinks.length-1].getBoundingClientRect().right;
       var enLeft = lang.getBoundingClientRect().left;

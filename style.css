@@ -693,3 +693,25 @@ html{scrollbar-gutter:stable}
 @media (min-width:1201px){
   .site-header .lang-switch{margin-left:auto}
 }
+
+/* v102: responsive states consolidated (3 states only);
+   card text left edge aligns CONTACT left edge */
+@media (min-width:1201px){
+  .site-header .logo{font-size:34px}
+  .site-header nav a,.lang-switch a{font-size:16px}
+  .works-main:not(.is-tile) .card-body{flex:0 0 var(--card-text-w,260px);width:var(--card-text-w,260px)}
+}
+@media (min-width:761px) and (max-width:1200px){
+  .site-header .logo{font-size:28px;order:1}
+  .site-header .lang-switch{order:2;margin-left:auto}
+  .site-header nav{order:3;flex:0 0 100%;margin-left:0 !important}
+  .site-header nav a,.lang-switch a{font-size:14px}
+  .site-header .filters{order:4;padding-left:0}
+  .site-header .view-toggle{margin-left:90px}
+  .works-main:not(.is-tile) .card-body{padding-left:24px}
+}
+@media (max-width:760px){
+  .site-header .logo{font-size:22px}
+  .site-header nav a,.lang-switch a{font-size:13px}
+  .site-header .filters{display:none}
+}
