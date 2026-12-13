@@ -320,3 +320,20 @@ footer{border-top:none}
   .site-header{padding-bottom:14px}
   .site-header nav a{padding-bottom:8px}
 }
+
+/* v51: home name exactly centred (PC); works newest-first, no vertical gap,
+   wider images; detail title matches Works title size */
+@media (min-width:761px){
+  .home-langs{position:absolute;left:0;right:0;top:calc(50% + 21px + 9vh);margin-top:0}
+}
+@media (min-width:761px){
+  .works-main .card{margin:0}
+  .works-main .card:last-child{margin-bottom:0}
+  .works-main .card-media{flex:0 0 68%}
+  .works-main .card-body{padding:0 40px 40px 56px}
+  .works-main .card-alt .card-body{padding:0 56px 40px 40px}
+  .works-main .card-cat{margin-top:auto}
+}
+.work h1{font-size:28px}
+@media (max-width:760px){.work h1{font-size:22px}}
+@media (min-width:761px){.home-main .home-hero{min-height:100vh}}
