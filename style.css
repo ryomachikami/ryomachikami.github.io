@@ -773,3 +773,8 @@ main{animation:page-in .6s ease both}
 @media (min-width:1201px){
   .site-header,.site-header:has(.filters){padding-top:30px}
 }
+
+/* v114: reserve two-row header height on every page */
+@media (min-width:1201px){
+  .site-header{min-height:128px;box-sizing:border-box;align-content:flex-start}
+}
