@@ -768,3 +768,8 @@ main{animation:page-in .6s ease both}
 @media (max-width:760px){
   main{animation:none}
 }
+
+/* v113: identical header top position on every page */
+@media (min-width:1201px){
+  .site-header,.site-header:has(.filters){padding-top:30px}
+}
