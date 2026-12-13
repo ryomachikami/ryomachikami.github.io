@@ -518,3 +518,23 @@ html{scrollbar-gutter:stable}
   .works-main.is-tile .card-body{display:none}
   .works-main.is-tile .grid{gap:8px;margin-top:20px}
 }
+
+/* v77: consolidated responsive header — three clear states only
+   wide (>1200): logo 34 / nav 16, filters aligned to HOME
+   medium (761-1200): logo 28 / nav 14, rows stacked, filters left
+   mobile (<=760): logo 22 / nav 13, filters hidden */
+@media (min-width:1201px){
+  .site-header .logo{font-size:34px}
+  .site-header nav a,.lang-switch a{font-size:16px}
+}
+@media (min-width:761px) and (max-width:1200px){
+  .site-header{padding:16px 32px 0}
+  .site-header .logo{font-size:28px}
+  .site-header nav a,.lang-switch a{font-size:14px}
+  .site-header nav{gap:32px}
+  .site-header .view-toggle{right:32px}
+}
+@media (max-width:760px){
+  .site-header .logo{font-size:22px}
+  .site-header nav a,.lang-switch a{font-size:13px}
+}
