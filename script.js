@@ -42,15 +42,14 @@
   // Align Works filter row and card text with the HOME nav item's left edge
   var homeLink = document.querySelector(".site-header nav a");
   function alignWorks(){
-    if (!homeLink || !worksMain) return;
+    if (!homeLink) return;
     var x = homeLink.getBoundingClientRect().left;
     document.documentElement.style.setProperty("--align-x", x + "px");
     var lang = document.querySelector(".lang-switch");
     var navEl = document.querySelector(".site-header nav");
     var logoEl = document.querySelector(".site-header .logo");
-    var firstMedia = document.querySelector(".card-media");
-    if (navEl && logoEl && firstMedia && window.innerWidth >= 1201) {
-      var shift = firstMedia.getBoundingClientRect().right - logoEl.getBoundingClientRect().right;
+    if (navEl && logoEl && window.innerWidth >= 1201) {
+      var shift = window.innerWidth * 0.68 - logoEl.getBoundingClientRect().right;
       navEl.style.marginLeft = Math.max(0, shift) + "px";
     } else if (navEl) { navEl.style.marginLeft = ""; }
     var navLinks = document.querySelectorAll(".site-header nav a");
@@ -64,13 +63,13 @@
       document.documentElement.style.setProperty("--award-gap", Math.max(16, enLeft - contactRight) + "px");
     }
     if (lang) document.documentElement.style.setProperty("--lang-w", lang.getBoundingClientRect().width + "px");
-    var media = worksMain.querySelector(".card:not([hidden]) .card-media") || worksMain.querySelector(".card-media");
+    var media = worksMain ? (worksMain.querySelector(".card:not([hidden]) .card-media") || worksMain.querySelector(".card-media")) : null;
     if (media) {
       var pad = Math.max(24, x - media.getBoundingClientRect().right);
       document.documentElement.style.setProperty("--align-pad", pad + "px");
     }
   }
-  if (worksMain) {
+  {
     alignWorks();
     window.addEventListener("resize", alignWorks);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignWorks);
