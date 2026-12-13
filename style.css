@@ -512,3 +512,9 @@ footer{border-top:none}
 
 /* v75: reserve scrollbar space on every page so header never shifts sideways */
 html{scrollbar-gutter:stable}
+
+/* v76: tile view is images only, uniform 8px gaps */
+@media (min-width:761px){
+  .works-main.is-tile .card-body{display:none}
+  .works-main.is-tile .grid{gap:8px;margin-top:20px}
+}
