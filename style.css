@@ -431,3 +431,13 @@ footer{border-top:none}
   .works-main:not(.is-tile) .card-media{flex-shrink:0}
   .works-main:not(.is-tile) .card-body{min-width:0;padding-left:var(--align-pad,56px)}
 }
+
+/* v64: tile caption in one row — title left, material/year/tag block right;
+   tile image slightly shorter */
+@media (min-width:761px){
+  .works-main.is-tile .card-media{aspect-ratio:3/2}
+  .works-main.is-tile .card-body{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;padding:14px 0 28px}
+  .works-main.is-tile .card-head{grid-row:1/3}
+  .works-main.is-tile .card-meta{grid-column:2;text-align:right;margin-top:2px}
+  .works-main.is-tile .card-cat{grid-column:2;justify-self:end;margin-top:4px}
+}
