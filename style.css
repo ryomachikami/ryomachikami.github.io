@@ -490,3 +490,16 @@ footer{border-top:none}
   .site-header .view-toggle{position:absolute;right:40px;bottom:0;width:var(--lang-w,120px)}
   .site-header .filters{padding-right:calc(var(--lang-w,120px) + 26px)}
 }
+
+/* v72: narrow PC widths — header rows stack in order, no nav under filters */
+@media (min-width:761px) and (max-width:1200px){
+  .site-header{flex-wrap:wrap;height:auto;padding-top:16px}
+  .site-header .logo{order:1}
+  .site-header .lang-switch{order:2;margin-left:auto}
+  .site-header nav{order:3;flex:1 1 100%;margin:8px 0 0}
+  .site-header .filters{order:4;padding-left:0}
+  .works-main:not(.is-tile) .card-body{padding-left:24px}
+}
+@media (min-width:761px) and (max-width:1200px){
+  .works-main .card{scroll-margin-top:172px}
+}
