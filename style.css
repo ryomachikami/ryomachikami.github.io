@@ -387,3 +387,6 @@ footer{border-top:none}
 @media (min-width:901px){
   .spec th,.spec td{white-space:nowrap}
 }
+
+/* v58: category tag directly under material/year line */
+.works-main .card-cat{margin-top:12px}
