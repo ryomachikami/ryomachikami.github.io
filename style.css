@@ -573,3 +573,21 @@ html{scrollbar-gutter:stable}
   .site-header .filters{animation:none}
   .site-header nav a:not(.active)::after{transition:none}
 }
+
+/* v81: underline-grow also on language switch; no header animation on mobile;
+   filter/toggle spacing fixed */
+.lang-switch a{position:relative}
+.lang-switch a:not(.active)::after{
+  content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;
+  background:currentColor;transform:scaleX(0);transform-origin:left;
+  transition:transform .35s ease;
+}
+.lang-switch a:not(.active):hover::after{transform:scaleX(1)}
+@media (min-width:761px){
+  .site-header .filters{gap:16px}
+}
+@media (max-width:760px){
+  .site-header .filters{animation:none}
+  .site-header nav a:not(.active)::after,
+  .lang-switch a:not(.active)::after{display:none}
+}
