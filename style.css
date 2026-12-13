@@ -396,3 +396,6 @@ footer{border-top:none}
   .works-main .card-title{font-size:24px}
   .work h1{font-size:24px}
 }
+
+/* v60: category tag colour matches material/year */
+.works-main .card-cat{color:var(--muted)}
