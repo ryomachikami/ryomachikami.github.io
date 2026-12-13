@@ -740,3 +740,8 @@ html{scrollbar-gutter:stable}
 @media (min-width:761px){
   .site-header .view-toggle{width:auto;gap:18px;justify-content:flex-start}
 }
+
+/* v110: first work does not snap (no initial upward scroll room) */
+@media (min-width:761px){
+  .works-main .card:first-child{scroll-snap-align:none}
+}
