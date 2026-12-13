@@ -538,3 +538,19 @@ html{scrollbar-gutter:stable}
   .site-header .logo{font-size:22px}
   .site-header nav a,.lang-switch a{font-size:13px}
 }
+
+/* v78: hover swaps to second image (WOF-style); collapsed filter dropdown */
+.card-media{position:relative}
+.card-img-sub{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s ease}
+@media (hover:hover){
+  .card-link:hover .card-img-sub{opacity:1}
+}
+.filter-drop{position:relative;display:inline-block}
+.filter-current{display:inline-flex;align-items:center;gap:28px;border:1px solid var(--line);padding:8px 14px !important;text-transform:none;letter-spacing:.04em;font-size:14px;color:var(--ink)}
+.filter-arrow{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--ink)}
+.filter-menu{position:absolute;top:calc(100% + 1px);left:0;min-width:100%;background:#fff;border:1px solid var(--line);z-index:50;display:flex;flex-direction:column;padding:6px 0}
+.filter-menu[hidden]{display:none}
+.filter-menu button{text-align:left;padding:8px 14px !important;text-transform:none;letter-spacing:.04em;font-size:14px;white-space:nowrap}
+.filter-menu button:hover{color:var(--ink)}
+.site-header .filters .filter-current{border:1px solid var(--line);text-transform:none;letter-spacing:.04em;font-size:14px;color:var(--ink);padding:8px 14px}
+.site-header .filters .filter-menu button{text-transform:none;letter-spacing:.04em;font-size:14px;padding:8px 14px}
