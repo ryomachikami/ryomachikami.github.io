@@ -425,3 +425,9 @@ footer{border-top:none}
   .site-header .filters{flex-wrap:nowrap}
   .site-header .filters button{white-space:nowrap}
 }
+
+/* v63: card text exactly on HOME line (JS measures media right edge) */
+@media (min-width:761px){
+  .works-main:not(.is-tile) .card-media{flex-shrink:0}
+  .works-main:not(.is-tile) .card-body{min-width:0;padding-left:var(--align-pad,56px)}
+}

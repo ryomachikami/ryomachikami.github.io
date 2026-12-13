@@ -48,6 +48,11 @@
     if (!homeLink || !worksMain) return;
     var x = homeLink.getBoundingClientRect().left;
     document.documentElement.style.setProperty("--align-x", x + "px");
+    var media = worksMain.querySelector(".card-media");
+    if (media) {
+      var pad = Math.max(24, x - media.getBoundingClientRect().right);
+      document.documentElement.style.setProperty("--align-pad", pad + "px");
+    }
   }
   if (worksMain) {
     alignWorks();
