@@ -620,3 +620,11 @@ html{scrollbar-gutter:stable}
   .site-header .filters button[data-filter="object"],
   .site-header .filters button[data-filter="award"]{margin-left:auto}
 }
+
+/* v88: filter spacing matches medium width (16px), not equally spread */
+@media (min-width:1201px){
+  .site-header .filters button[data-filter="furniture"],
+  .site-header .filters button[data-filter="object"],
+  .site-header .filters button[data-filter="award"]{margin-left:0}
+  .site-header .view-toggle{margin-left:auto}
+}
