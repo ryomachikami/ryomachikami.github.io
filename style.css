@@ -653,3 +653,16 @@ html{scrollbar-gutter:stable}
 @media (min-width:1201px){
   .works-main{padding-top:40px}
 }
+
+/* v95: back to two-row PC header */
+@media (min-width:1201px){
+  .site-header .logo{order:1}
+  .site-header nav{order:2;flex:0 0 auto;margin-left:auto}
+  .site-header .lang-switch{order:3;margin-left:0}
+  .site-header .filters{order:4;padding-left:var(--align-x,40px)}
+  .works-main{padding-top:24px}
+  .card{scroll-margin-top:150px}
+}
+@media (min-width:1201px){
+  .site-header .lang-switch{margin-left:44px}
+}
