@@ -666,3 +666,14 @@ html{scrollbar-gutter:stable}
 @media (min-width:1201px){
   .site-header .lang-switch{margin-left:44px}
 }
+
+/* v97: List text block at right edge, title wraps in narrow column */
+@media (min-width:1201px){
+  .works-main:not(.is-tile) .card-body{
+    padding-left:0;padding-right:40px;margin-left:auto;width:260px;box-sizing:border-box;
+  }
+  .works-main:not(.is-tile) .card-title{line-height:1.35}
+}
+@media (min-width:1201px){
+  .works-main:not(.is-tile) .card-body{flex:0 0 260px}
+}
