@@ -745,3 +745,9 @@ html{scrollbar-gutter:stable}
 @media (min-width:761px){
   .works-main .card:first-child{scroll-snap-align:none}
 }
+
+/* v111: tighter gap between filter row and first image */
+@media (min-width:1201px){
+  .works-main{padding-top:0}
+  .site-header:has(.filters){padding-bottom:6px}
+}
