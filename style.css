@@ -591,3 +591,13 @@ html{scrollbar-gutter:stable}
   .site-header nav a:not(.active)::after,
   .lang-switch a:not(.active)::after{display:none}
 }
+
+/* v82: view toggle back in flow (animation transform broke absolute positioning) */
+@media (min-width:761px){
+  .site-header .view-toggle{position:static;margin-left:auto;width:var(--lang-w,120px);justify-content:space-between}
+  .site-header .filters{padding-right:0}
+}
+@media (min-width:761px){
+  .site-header .filters{max-width:none;width:100%}
+  .site-header .view-toggle{flex:0 0 auto;min-width:150px}
+}
