@@ -16,12 +16,10 @@
       buttons.forEach(function(b){ b.classList.remove("active"); });
       btn.classList.add("active");
       var f = btn.getAttribute("data-filter");
-      var visible = [];
       cards.forEach(function(c){
         var tags = (c.getAttribute("data-tags") || "").split(" ");
         c.hidden = !(f === "all" || tags.indexOf(f) !== -1);
         c.classList.remove("card--centered");
-        if (!c.hidden) visible.push(c);
       });
     });
   });
@@ -37,7 +35,7 @@
   viewBtns.forEach(function(b){
     b.addEventListener("click", function(){ setView(b.getAttribute("data-view")); });
   });
-  try { if (localStorage.getItem("portfolio-view") === "tile") setView("tile"); } catch(e) {}
+  try { if (localStorage.getItem("portfolio-view") === "tile" && window.matchMedia("(min-width:761px)").matches) setView("tile"); } catch(e) {}
   // Lightbox
   var lb = document.querySelector(".lightbox");
   if (lb) {
