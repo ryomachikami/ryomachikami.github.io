@@ -613,3 +613,10 @@ html{scrollbar-gutter:stable}
   .site-header .filters button[data-filter="award"]{margin-right:0}
   .site-header .view-toggle{margin-left:calc(var(--award-gap,60px) - 16px)}
 }
+
+/* v87: filter items equally spaced between ALL (HOME) and AWARD (CONTACT) */
+@media (min-width:1201px){
+  .site-header .filters button[data-filter="furniture"],
+  .site-header .filters button[data-filter="object"],
+  .site-header .filters button[data-filter="award"]{margin-left:auto}
+}
