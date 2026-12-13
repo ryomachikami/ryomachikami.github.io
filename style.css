@@ -360,3 +360,10 @@ footer{border-top:none}
 @media (max-width:760px){
   .works-main.is-tile .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
+
+/* v53: readable line length on detail pages — cap text/spec width,
+   keep column left edges aligned with the gallery */
+@media (min-width:901px){
+  .work-cols .desc{max-width:600px}
+  .work-cols .spec{max-width:460px}
+}
