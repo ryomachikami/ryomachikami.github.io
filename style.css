@@ -372,3 +372,13 @@ footer{border-top:none}
 .work h1{margin-top:28px}
 .work .concept{margin-bottom:0}
 .work-cols{margin-top:18px}
+
+/* v55: title/lead offset-aligned with caption; spec top aligns with title top */
+.work-cols{margin-top:28px}
+.work-text h1{margin-top:0;padding-left:var(--gap)}
+.work-text .concept{padding-left:var(--gap)}
+.work-text .desc{margin-top:18px}
+@media (max-width:900px){
+  .work-cols{margin-top:24px}
+  .work-text h1,.work-text .concept{padding-left:0}
+}
