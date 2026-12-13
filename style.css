@@ -677,3 +677,8 @@ html{scrollbar-gutter:stable}
 @media (min-width:1201px){
   .works-main:not(.is-tile) .card-body{flex:0 0 260px}
 }
+
+/* v99: filters aligned to logo left edge */
+@media (min-width:1201px){
+  .site-header .filters{padding-left:0}
+}
