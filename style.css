@@ -390,3 +390,9 @@ footer{border-top:none}
 
 /* v58: category tag directly under material/year line */
 .works-main .card-cat{margin-top:12px}
+
+/* v59: work title 28px -> 24px (Works and detail kept unified) */
+@media (min-width:761px){
+  .works-main .card-title{font-size:24px}
+  .work h1{font-size:24px}
+}
