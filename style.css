@@ -367,3 +367,8 @@ footer{border-top:none}
   .work-cols .desc{max-width:600px}
   .work-cols .spec{max-width:460px}
 }
+
+/* v54: detail title/lead below the gallery, above the caption columns */
+.work h1{margin-top:28px}
+.work .concept{margin-bottom:0}
+.work-cols{margin-top:18px}
