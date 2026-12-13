@@ -465,3 +465,8 @@ footer{border-top:none}
 @media (min-width:761px){
   .works-main.is-tile .card-meta,.works-main.is-tile .card-cat{align-self:baseline;line-height:1.2}
 }
+
+/* v68: hide filter/view controls on mobile */
+@media (max-width:760px){
+  .site-header .filters{display:none}
+}
