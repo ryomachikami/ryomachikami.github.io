@@ -835,3 +835,8 @@ main{animation:page-in .5s ease both}
 .spec{max-width:100%}
 .work-cols{min-width:0}
 .prevnext{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+
+/* v116: >=1400px HOME left edge = image right edge (68%) */
+@media (min-width:1400px){
+  .site-header{grid-template-columns:minmax(0,calc(68vw - var(--pad-x))) minmax(0,1fr) auto}
+}
