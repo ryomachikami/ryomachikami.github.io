@@ -46,6 +46,12 @@
     var x = homeLink.getBoundingClientRect().left;
     document.documentElement.style.setProperty("--align-x", x + "px");
     var lang = document.querySelector(".lang-switch");
+    var navLinks = document.querySelectorAll(".site-header nav a");
+    if (lang && navLinks.length) {
+      var contactRight = navLinks[navLinks.length-1].getBoundingClientRect().right;
+      var enLeft = lang.getBoundingClientRect().left;
+      document.documentElement.style.setProperty("--award-gap", Math.max(16, enLeft - contactRight) + "px");
+    }
     if (lang) document.documentElement.style.setProperty("--lang-w", lang.getBoundingClientRect().width + "px");
     var media = worksMain.querySelector(".card:not([hidden]) .card-media") || worksMain.querySelector(".card-media");
     if (media) {

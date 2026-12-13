@@ -601,3 +601,15 @@ html{scrollbar-gutter:stable}
   .site-header .filters{max-width:none;width:100%}
   .site-header .view-toggle{flex:0 0 auto;min-width:150px}
 }
+
+/* v84: AWARD right edge aligns CONTACT right edge; LIST left aligns EN */
+@media (min-width:1201px){
+  .site-header .filters button[data-filter="award"]{margin-left:auto;margin-right:calc(var(--award-gap,44px) - 16px)}
+}
+@media (min-width:761px){
+  .site-header .view-toggle{min-width:0}
+}
+@media (min-width:1201px){
+  .site-header .filters button[data-filter="award"]{margin-right:0}
+  .site-header .view-toggle{margin-left:calc(var(--award-gap,60px) - 16px)}
+}
