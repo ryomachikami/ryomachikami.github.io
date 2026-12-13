@@ -460,3 +460,8 @@ footer{border-top:none}
   .works-main:not(.is-tile) .card-body{padding-top:0}
   .works-main:not(.is-tile) .card-title{display:block;margin-top:-5px}
 }
+
+/* v67: tile meta/tag aligned by text baseline, not underline */
+@media (min-width:761px){
+  .works-main.is-tile .card-meta,.works-main.is-tile .card-cat{align-self:baseline;line-height:1.2}
+}
