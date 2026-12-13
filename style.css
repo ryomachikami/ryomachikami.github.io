@@ -851,3 +851,21 @@ main{animation:page-in .5s ease both}
     width:calc(32% - clamp(185px,13vw,249px));
   }
 }
+
+/* v122: deterministic nav widths so CONTACT offset is calculable in CSS */
+@media (min-width:1400px){
+  .site-header nav{gap:clamp(25px,2.3vw,44px)}
+  .site-header nav a{flex:0 0 auto}
+  .site-header nav a:nth-child(1){width:3.6em}
+  .site-header nav a:nth-child(2){width:4.2em}
+  .site-header nav a:nth-child(3){width:3.9em}
+  .works-main:not(.is-tile) .card{position:relative}
+  .works-main:not(.is-tile) .card-body{
+    position:absolute;top:0;bottom:auto;
+    left:calc(68% + 11.7em + 3 * clamp(25px,2.3vw,44px));
+    right:var(--pad-x);width:auto;flex:none;margin:0;padding:0;
+    font-size:clamp(13px,.85vw,16px);
+  }
+  .works-main:not(.is-tile) .card-body h2,
+  .works-main:not(.is-tile) .card-body .meta{font-size:24px}
+}
