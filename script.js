@@ -9,7 +9,7 @@
     });
   });
   // Works filter
-  var buttons = document.querySelectorAll(".filters button");
+  var buttons = document.querySelectorAll(".filters button[data-filter]");
   var cards = document.querySelectorAll(".card");
   buttons.forEach(function(btn){
     btn.addEventListener("click", function(){
@@ -29,6 +29,19 @@
       }
     });
   });
+  // Works List/Tile view toggle
+  var viewBtns = document.querySelectorAll(".view-toggle button[data-view]");
+  var worksMain = document.querySelector(".works-main");
+  function setView(v){
+    if (!worksMain) return;
+    worksMain.classList.toggle("is-tile", v === "tile");
+    viewBtns.forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-view") === v); });
+    try { localStorage.setItem("portfolio-view", v); } catch(e) {}
+  }
+  viewBtns.forEach(function(b){
+    b.addEventListener("click", function(){ setView(b.getAttribute("data-view")); });
+  });
+  try { if (localStorage.getItem("portfolio-view") === "tile") setView("tile"); } catch(e) {}
   // Lightbox
   var lb = document.querySelector(".lightbox");
   if (lb) {

@@ -337,3 +337,26 @@ footer{border-top:none}
 .work h1{font-size:28px}
 @media (max-width:760px){.work h1{font-size:22px}}
 @media (min-width:761px){.home-main .home-hero{min-height:100vh}}
+
+/* v52: home name+language group centred as a whole, language row = name width;
+   works all image-left, scroll-snap to each work, List/Tile view toggle */
+@media (min-width:761px){
+  .home-langs{position:static;margin-top:9vh}
+  .home-langs a:first-child{padding-left:0}
+  html:has(.works-main){scroll-snap-type:y proximity}
+  html:has(.works-main.is-tile){scroll-snap-type:none}
+  .works-main .card{scroll-snap-align:start;scroll-margin-top:80px}
+}
+.view-toggle{margin-left:auto;display:flex;gap:26px}
+@media (min-width:761px){
+  .works-main.is-tile .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:0 40px}
+  .works-main.is-tile .card{grid-column:auto}
+  .works-main.is-tile .card-link{flex-direction:column}
+  .works-main.is-tile .card-media{flex:none;width:100%;aspect-ratio:4/3}
+  .works-main.is-tile .card-body{padding:18px 0 28px}
+  .works-main.is-tile .card-cat{margin-top:12px}
+  .works-main.is-tile .card-head{justify-content:flex-start;gap:16px}
+}
+@media (max-width:760px){
+  .works-main.is-tile .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
