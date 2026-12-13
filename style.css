@@ -470,3 +470,23 @@ footer{border-top:none}
 @media (max-width:760px){
   .site-header .filters{display:none}
 }
+
+/* v69: equal vertical gaps (nav/filters/title, title/meta/tag);
+   List/Tile ends aligned with EN/IT ends */
+@media (min-width:761px){
+  .site-header .filters{margin-top:6px}
+  .works-main:not(.is-tile) .grid{margin-top:20px}
+  .works-main:not(.is-tile) .card-meta{margin-top:10px}
+  .works-main:not(.is-tile) .card-cat{margin-top:10px}
+  .view-toggle{width:var(--lang-w,auto);justify-content:space-between;gap:0}
+}
+@media (min-width:761px){
+  .site-header .filters{box-sizing:border-box;width:100%}
+}
+@media (min-width:761px){
+  .site-header .filters{flex:0 0 100%}
+}
+@media (min-width:761px){
+  .site-header .view-toggle{position:absolute;right:40px;bottom:0;width:var(--lang-w,120px)}
+  .site-header .filters{padding-right:calc(var(--lang-w,120px) + 26px)}
+}

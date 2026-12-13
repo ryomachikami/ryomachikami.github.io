@@ -48,6 +48,8 @@
     if (!homeLink || !worksMain) return;
     var x = homeLink.getBoundingClientRect().left;
     document.documentElement.style.setProperty("--align-x", x + "px");
+    var lang = document.querySelector(".lang-switch");
+    if (lang) document.documentElement.style.setProperty("--lang-w", lang.getBoundingClientRect().width + "px");
     var media = worksMain.querySelector(".card-media");
     if (media) {
       var pad = Math.max(24, x - media.getBoundingClientRect().right);
