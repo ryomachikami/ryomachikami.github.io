@@ -23,10 +23,7 @@
         c.classList.remove("card--centered");
         if (!c.hidden) visible.push(c);
       });
-      // A single remaining card sits centred rather than hugging the left edge
-      if (visible.length === 1) {
-        visible[0].classList.add("card--centered");
-      }
+      alignWorks();
     });
   });
   // Works List/Tile view toggle
@@ -50,7 +47,7 @@
     document.documentElement.style.setProperty("--align-x", x + "px");
     var lang = document.querySelector(".lang-switch");
     if (lang) document.documentElement.style.setProperty("--lang-w", lang.getBoundingClientRect().width + "px");
-    var media = worksMain.querySelector(".card-media");
+    var media = worksMain.querySelector(".card:not([hidden]) .card-media") || worksMain.querySelector(".card-media");
     if (media) {
       var pad = Math.max(24, x - media.getBoundingClientRect().right);
       document.documentElement.style.setProperty("--align-pad", pad + "px");

@@ -503,3 +503,9 @@ footer{border-top:none}
 @media (min-width:761px) and (max-width:1200px){
   .works-main .card{scroll-margin-top:172px}
 }
+
+/* v74: header logo/nav position identical on every page */
+@media (min-width:761px){
+  .site-header{height:auto;padding-top:18px;padding-bottom:14px;align-items:baseline}
+  .site-header:has(.filters){padding-bottom:0}
+}
