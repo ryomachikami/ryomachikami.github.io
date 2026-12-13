@@ -453,3 +453,10 @@ footer{border-top:none}
   .works-main.is-tile .card-body{flex-direction:row;flex-wrap:nowrap}
   .works-main.is-tile .card-title{white-space:nowrap}
 }
+
+/* v66: list image/title tops aligned, more air below filter row */
+@media (min-width:761px){
+  .works-main:not(.is-tile) .grid{margin-top:28px}
+  .works-main:not(.is-tile) .card-body{padding-top:0}
+  .works-main:not(.is-tile) .card-title{display:block;margin-top:-5px}
+}
