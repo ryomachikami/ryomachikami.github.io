@@ -134,7 +134,8 @@
       var r = img.parentElement.getBoundingClientRect();
       if (r.bottom < 0 || r.top > vh) return;
       var p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); /* -1..1 */
-      img.style.transform = "scale(1.07) translateY(" + (p * -18).toFixed(1) + "px)";
+      var amp = Math.min(18, r.height * 0.035); /* stay within scale(1.07) headroom: no edge gap */
+      img.style.transform = "scale(1.07) translateY(" + (p * -amp).toFixed(1) + "px)";
     });
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
