@@ -46,6 +46,13 @@
     var x = homeLink.getBoundingClientRect().left;
     document.documentElement.style.setProperty("--align-x", x + "px");
     var lang = document.querySelector(".lang-switch");
+    var navEl = document.querySelector(".site-header nav");
+    var logoEl = document.querySelector(".site-header .logo");
+    var firstMedia = document.querySelector(".card-media");
+    if (navEl && logoEl && firstMedia && window.innerWidth >= 1201) {
+      var shift = firstMedia.getBoundingClientRect().right - logoEl.getBoundingClientRect().right;
+      navEl.style.marginLeft = Math.max(0, shift) + "px";
+    } else if (navEl) { navEl.style.marginLeft = ""; }
     var navLinks = document.querySelectorAll(".site-header nav a");
     if (lang && navLinks.length) {
       var contactRight = navLinks[navLinks.length-1].getBoundingClientRect().right;

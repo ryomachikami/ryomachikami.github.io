@@ -682,3 +682,14 @@ html{scrollbar-gutter:stable}
 @media (min-width:1201px){
   .site-header .filters{padding-left:0}
 }
+
+/* v100: filters+toggle move left together; header breathing room;
+   HOME left edge aligns image right edge (JS) */
+@media (min-width:1201px){
+  .site-header{padding-top:30px;row-gap:16px}
+  .site-header .view-toggle{margin-left:90px}
+  .works-main{padding-top:10px}
+}
+@media (min-width:1201px){
+  .site-header .lang-switch{margin-left:auto}
+}
