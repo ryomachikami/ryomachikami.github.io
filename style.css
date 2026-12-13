@@ -628,3 +628,28 @@ html{scrollbar-gutter:stable}
   .site-header .filters button[data-filter="award"]{margin-left:0}
   .site-header .view-toggle{margin-left:auto}
 }
+
+/* v89: three-row left-aligned header on all PC widths */
+@media (min-width:1201px){
+  .site-header .logo{order:1}
+  .site-header .lang-switch{order:2;margin-left:auto}
+  .site-header nav{order:3;flex:0 0 100%;margin-left:0}
+  .site-header .filters{order:4;padding-left:0}
+}
+@media (min-width:1201px){
+  .works-main{padding-top:196px}
+  .card{scroll-margin-top:196px}
+}
+@media (min-width:1201px){
+  .works-main{padding-top:172px}
+  .card{scroll-margin-top:172px}
+}
+@media (min-width:1201px){
+  .works-main{padding-top:24px}
+}
+@media (min-width:1201px){
+  .card{scroll-margin-top:200px}
+}
+@media (min-width:1201px){
+  .works-main{padding-top:40px}
+}
