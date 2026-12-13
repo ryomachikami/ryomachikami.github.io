@@ -838,5 +838,8 @@ main{animation:page-in .5s ease both}
 
 /* v116: >=1400px HOME left edge = image right edge (68%) */
 @media (min-width:1400px){
-  .site-header{grid-template-columns:minmax(0,calc(68vw - var(--pad-x))) minmax(0,1fr) auto}
+  .site-header{grid-template-columns:minmax(0,calc(68% + 14px)) minmax(0,1fr) auto}
+}
+@media (min-width:1201px){
+  .site-header nav{justify-self:start;margin-left:0}
 }
