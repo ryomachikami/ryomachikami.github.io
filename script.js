@@ -26,16 +26,43 @@
   // Works List/Tile view toggle
   var viewBtns = document.querySelectorAll(".view-toggle button[data-view]");
   var worksMain = document.querySelector(".works-main");
-  function setView(v){
+  function setView(v, save){
     if (!worksMain) return;
     worksMain.classList.toggle("is-tile", v === "tile");
     viewBtns.forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-view") === v); });
-    try { localStorage.setItem("portfolio-view", v); } catch(e) {}
+    if (save !== false) { try { localStorage.setItem("portfolio-view", v); } catch(e) {} }
   }
   viewBtns.forEach(function(b){
     b.addEventListener("click", function(){ setView(b.getAttribute("data-view")); });
   });
-  try { if (localStorage.getItem("portfolio-view") === "tile" && window.matchMedia("(min-width:761px)").matches) setView("tile"); } catch(e) {}
+  // On mobile the filter/view controls are hidden, so never leave the list
+  // stuck in Tile or filtered state there; restore both back on PC widths.
+  var mqDesktop = window.matchMedia("(min-width:761px)");
+  var savedFilter = "all";
+  function applyFilter(f){
+    buttons.forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-filter") === f); });
+    cards.forEach(function(c){
+      var tags = (c.getAttribute("data-tags") || "").split(" ");
+      c.hidden = !(f === "all" || tags.indexOf(f) !== -1);
+    });
+  }
+  buttons.forEach(function(btn){
+    btn.addEventListener("click", function(){ savedFilter = btn.getAttribute("data-filter"); });
+  });
+  function applyResponsiveState(){
+    if (!worksMain) return;
+    if (mqDesktop.matches) {
+      var v = "list";
+      try { v = localStorage.getItem("portfolio-view") || "list"; } catch(e) {}
+      setView(v, false);
+      applyFilter(savedFilter);
+    } else {
+      setView("list", false);
+      applyFilter("all");
+    }
+  }
+  applyResponsiveState();
+  if (mqDesktop.addEventListener) mqDesktop.addEventListener("change", applyResponsiveState);
   // Lightbox
   var lb = document.querySelector(".lightbox");
   if (lb) {
