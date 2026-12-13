@@ -441,3 +441,15 @@ footer{border-top:none}
   .works-main.is-tile .card-meta{grid-column:2;text-align:right;margin-top:2px}
   .works-main.is-tile .card-cat{grid-column:2;justify-self:end;margin-top:4px}
 }
+
+/* v65: tile caption truly one row, offset from image edges, tighter rows */
+@media (min-width:761px){
+  .works-main.is-tile .grid{row-gap:8px}
+  .works-main.is-tile .card-body{display:flex;align-items:baseline;gap:16px;padding:10px 8px 18px}
+  .works-main.is-tile .card-meta{margin:0 0 0 auto;text-align:right;white-space:nowrap}
+  .works-main.is-tile .card-cat{margin:0;white-space:nowrap}
+}
+@media (min-width:761px){
+  .works-main.is-tile .card-body{flex-direction:row;flex-wrap:nowrap}
+  .works-main.is-tile .card-title{white-space:nowrap}
+}
