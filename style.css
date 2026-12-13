@@ -843,3 +843,11 @@ main{animation:page-in .5s ease both}
 @media (min-width:1201px){
   .site-header nav{justify-self:start;margin-left:0}
 }
+
+/* v120: >=1400px card text left edge aligns CONTACT */
+@media (min-width:1400px){
+  .works-main:not(.is-tile) .card-body{
+    flex:0 0 calc(32% - clamp(185px,13vw,249px));
+    width:calc(32% - clamp(185px,13vw,249px));
+  }
+}
