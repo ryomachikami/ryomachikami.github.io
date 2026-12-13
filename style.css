@@ -509,3 +509,6 @@ footer{border-top:none}
   .site-header{height:auto;padding-top:18px;padding-bottom:14px;align-items:baseline}
   .site-header:has(.filters){padding-bottom:0}
 }
+
+/* v75: reserve scrollbar space on every page so header never shifts sideways */
+html{scrollbar-gutter:stable}
