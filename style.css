@@ -399,3 +399,19 @@ footer{border-top:none}
 
 /* v60: category tag colour matches material/year */
 .works-main .card-cat{color:var(--muted)}
+
+/* v61: filters live in the sticky header second row — no gap above first image */
+.site-header .filters{flex:1 1 100%;margin:2px 0 0}
+.site-header .filters button{padding:6px 0 10px}
+@media (max-width:760px){
+  .site-header .filters{gap:18px;flex-wrap:nowrap;overflow-x:auto}
+  .site-header .filters button{white-space:nowrap}
+  .view-toggle{gap:18px}
+}
+.site-header:has(.filters){height:auto}
+.site-header:has(.filters){flex-wrap:wrap;padding-top:18px}
+.works-main{padding-top:0}
+@media (max-width:760px){
+  .site-header:has(.filters){padding-top:14px}
+}
+@media (min-width:761px){.works-main .card{scroll-margin-top:118px}}
