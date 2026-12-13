@@ -124,7 +124,7 @@
 /* Works parallax: images drift slightly slower than scroll */
 (function () {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var imgs = Array.prototype.slice.call(document.querySelectorAll(".works-main .card-media img"));
+  var imgs = Array.prototype.slice.call(document.querySelectorAll(".works-main .card-media img, .g-item-main img"));
   if (!imgs.length) return;
   var ticking = false;
   function update() {

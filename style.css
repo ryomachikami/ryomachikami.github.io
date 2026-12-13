@@ -1,8 +1,8 @@
-/* style.css v125 */
+/* style.css v126 */
 /* Ryoma Chikami portfolio — consolidated stylesheet (v123)
    Duplicate selectors/media blocks merged; cascade order preserved.
    Header: CSS Grid, identical on all pages; Works filters = row 2. */
-:root{--ink:#1a1a1a;--muted:#767676;--line:#e4e4e4;--bg:#ffffff;--font:"Optima","Optima Nova","Marcellus","Zen Old Mincho",serif;--font-display:"Optima","Optima Nova","Marcellus","Zen Old Mincho",serif}
+:root{--main-img-w:68%;--main-img-ratio:5/4;--ink:#1a1a1a;--muted:#767676;--line:#e4e4e4;--bg:#ffffff;--font:"Optima","Optima Nova","Marcellus","Zen Old Mincho",serif;--font-display:"Optima","Optima Nova","Marcellus","Zen Old Mincho",serif}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
@@ -48,6 +48,8 @@ footer{padding:26px var(--pad-x);font-size:12px;color:var(--muted);letter-spacin
 .work .concept{color:var(--muted);margin:8px 0 26px;font-size:15px}
 .gallery{display:grid;grid-template-columns:1fr}
 .gallery img{width:100%;height:auto;cursor:zoom-in;background:#f4f4f4}
+.g-item-main{aspect-ratio:var(--main-img-ratio);overflow:hidden;background:#f4f4f4}
+.g-item-main img{width:100%;height:100%;object-fit:cover;object-position:center}
 .work .desc{margin:28px 0;font-size:15px;max-width:680px}
 .spec{border-collapse:collapse;width:100%;font-size:14px}
 .spec th{padding:6px 0;text-align:left;vertical-align:top}
@@ -135,7 +137,7 @@ footer{width:100%;max-width:1440px;margin-inline:auto}
 main.about{margin-inline:auto}
 main.contact{margin-inline:auto}
 .work{max-width:1440px}
-.gallery{grid-template-columns:1fr 1fr;gap:var(--gap)}
+.gallery{grid-template-columns:var(--main-img-w) 1fr;gap:var(--gap);margin-left:calc(-1*var(--pad-x));width:calc(100% + 2*var(--pad-x))}
 .g-item{position:relative}
 .g-item-fill img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .work-cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:28px}
@@ -161,7 +163,7 @@ main.contact{margin-inline:auto}
 .works-main .card:last-child{margin-bottom:6vh}
 .works-main .card-link{display:flex;flex-direction:row;align-items:stretch}
 .works-main .card-alt .card-link{flex-direction:row-reverse}
-.works-main .card-media{flex:0 0 60%;aspect-ratio:5/4}
+.works-main .card-media{flex:0 0 var(--main-img-w);aspect-ratio:var(--main-img-ratio)}
 .works-main .card-body{position:static;flex:1;display:flex;flex-direction:column;justify-content:flex-start;opacity:1;background:none;padding:0 35px 0 70px}
 .works-main .card-alt .card-body{padding:0 70px 0 35px}
 .works-main .card-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
@@ -176,7 +178,7 @@ main.contact{margin-inline:auto}
 .works-main .card{margin-bottom:12vh}
 .works-main .card-link{flex-direction:column}
 .works-main .card-alt .card-link{flex-direction:column}
-.works-main .card-media{flex:none;width:100%;aspect-ratio:4/3}
+.works-main .card-media{flex:none;width:100%;aspect-ratio:var(--main-img-ratio)}
 .works-main .card-body{padding:18px 20px 0}
 .works-main .card-alt .card-body{padding:18px 20px 0}
 .works-main .card-title{font-size:22px}
@@ -202,10 +204,10 @@ main.contact{margin-inline:auto}
 .lang-switch{margin-left:auto;gap:18px}
 .works-main .filters{padding:0 20px}
 }
-main.work{width:100%;max-width:none;margin-inline:0;padding-left:40px;padding-right:40px}
+main.work{width:100%;max-width:none;margin-inline:0;padding-top:20px;padding-left:40px;padding-right:40px}
 footer{width:100%;max-width:none;margin-inline:0;padding-left:40px;padding-right:40px}
 @media (max-width:760px){
-main.work{padding-left:20px;padding-right:20px}
+main.work{padding-top:0;padding-left:20px;padding-right:20px}
 footer{padding-left:20px;padding-right:20px}
 }
 @media (max-width:900px){
@@ -233,9 +235,9 @@ footer{border-top:none}
 .site-header .logo{font-size:22px}
 .lang-switch a{font-size:13px}
 }
-.works-main .card-media img{transform:scale(1.07);will-change:transform}
+.works-main .card-media img,.g-item-main img{transform:scale(1.07);will-change:transform}
 @media (prefers-reduced-motion:reduce){
-.works-main .card-media img{transform:none}
+.works-main .card-media img,.g-item-main img{transform:none}
 }
 @media (max-width:760px){
 .home-hero{padding:34vh 20px 14vh;justify-content:space-between}
@@ -261,7 +263,6 @@ footer{border-top:none}
 .home-langs{left:0;right:0;top:calc(50% + 21px + 9vh)}
 .works-main .card{margin:0}
 .works-main .card:last-child{margin-bottom:0}
-.works-main .card-media{flex:0 0 68%}
 .works-main .card-body{padding:0 40px 40px 56px}
 .works-main .card-alt .card-body{padding:0 56px 40px 40px}
 .works-main .card-cat{margin-top:auto}
@@ -471,7 +472,7 @@ main{animation:none}
 .work .concept{white-space:normal}
 }
 @media (max-width:760px){
-:root{--pad-x:20px;--header-top:16px}
+:root{--pad-x:20px;--header-top:16px;--main-img-ratio:4/3}
 .site-header{grid-template-columns:minmax(0,1fr) auto}
 .site-header .logo{font-size:22px}
 .lang-switch{grid-area:1/2;gap:14px}
