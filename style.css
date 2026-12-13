@@ -382,3 +382,8 @@ footer{border-top:none}
   .work-cols{margin-top:24px}
   .work-text h1,.work-text .concept{padding-left:0}
 }
+
+/* v56: spec values do not wrap on PC */
+@media (min-width:901px){
+  .spec th,.spec td{white-space:nowrap}
+}
