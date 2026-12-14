@@ -1,4 +1,4 @@
-/* style.css v128 */
+/* style.css v129 */
 /* Ryoma Chikami portfolio — consolidated stylesheet (v123)
    Duplicate selectors/media blocks merged; cascade order preserved.
    Header: CSS Grid, identical on all pages; Works filters = row 2. */
@@ -521,4 +521,18 @@ main{animation:none}
 }
 @media (prefers-reduced-motion:reduce){
 .menu-toggle span{transition:none}
+}
+/* v129: hamburger center aligned with logo; menu slides from left; page fade-in from below */
+@media (max-width:760px){
+.site-header{align-items:center}
+.site-header .logo{align-self:center}
+.menu-toggle{align-self:center;height:26px;margin:0 -10px 0 0;padding:0 10px}
+.site-header.menu-open nav{animation:menu-slide-in .35s ease both}
+.site-header.menu-open .lang-switch{animation:menu-slide-in .35s ease .05s both}
+main{animation:page-rise-in .55s ease both}
+}
+@keyframes menu-slide-in{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:translateX(0)}}
+@keyframes page-rise-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){
+.site-header.menu-open nav,.site-header.menu-open .lang-switch,main{animation:none}
 }
