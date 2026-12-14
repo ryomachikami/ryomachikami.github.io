@@ -1,4 +1,4 @@
-/* style.css v129 */
+/* style.css v130 */
 /* Ryoma Chikami portfolio — consolidated stylesheet (v123)
    Duplicate selectors/media blocks merged; cascade order preserved.
    Header: CSS Grid, identical on all pages; Works filters = row 2. */
@@ -535,4 +535,9 @@ main{animation:page-rise-in .55s ease both}
 @keyframes page-rise-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){
 .site-header.menu-open nav,.site-header.menu-open .lang-switch,main{animation:none}
+}
+/* v130: mobile menu as overlay layer */
+@media (max-width:760px){
+.site-header.menu-open nav{position:fixed;top:58px;right:0;width:min(300px,82vw);margin:0;padding:10px 20px 6px;background:var(--bg);border-left:1px solid var(--line);z-index:39}
+.site-header.menu-open .lang-switch{position:fixed;top:calc(58px + 196px);right:0;width:min(300px,82vw);margin:0;padding:12px 20px 18px;background:var(--bg);border-left:1px solid var(--line);border-bottom:1px solid var(--line);z-index:39}
 }
