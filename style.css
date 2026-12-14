@@ -1,4 +1,4 @@
-/* style.css v132 */
+/* style.css v133 */
 /* Ryoma Chikami portfolio — consolidated stylesheet (v123)
    Duplicate selectors/media blocks merged; cascade order preserved.
    Header: CSS Grid, identical on all pages; Works filters = row 2. */
@@ -515,10 +515,8 @@ main{animation:none}
 .site-header.menu-open .menu-toggle span:last-child{transform:translateY(-4px) rotate(-45deg)}
 .site-header nav{display:none}
 .site-header .lang-switch{display:none}
-.site-header.menu-open nav{display:flex;flex-direction:column;align-items:flex-end;gap:0;position:fixed;inset:0;height:100dvh;margin:0;padding:110px 20px 120px;background:var(--bg);z-index:38;overflow-y:auto;animation:menu-fade-in .3s ease both}
+.site-header.menu-open nav{display:flex;flex-direction:column;align-items:flex-end;gap:0;position:fixed;inset:0;height:100dvh;margin:0;padding:110px 20px 40px;background:var(--bg);z-index:38;overflow-y:auto;animation:menu-fade-in .3s ease both}
 .site-header.menu-open nav a{font-size:16px;min-height:44px;padding:10px 0}
-.site-header.menu-open .lang-switch{display:flex;justify-content:flex-end;gap:22px;position:fixed;left:0;right:0;bottom:0;margin:0;padding:16px 20px calc(20px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);z-index:38;animation:menu-fade-in .3s ease .05s both}
-.site-header.menu-open .lang-switch a{font-size:14px;min-height:44px;padding:10px 0}
 main{animation:page-rise-in .55s ease both}
 body.menu-locked{overflow:hidden}
 }
@@ -526,5 +524,5 @@ body.menu-locked{overflow:hidden}
 @keyframes page-rise-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){
 .menu-toggle span{transition:none}
-.site-header.menu-open nav,.site-header.menu-open .lang-switch,main{animation:none}
+.site-header.menu-open nav,main{animation:none}
 }
