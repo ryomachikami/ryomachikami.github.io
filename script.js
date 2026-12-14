@@ -161,8 +161,6 @@
       document.body.style.top=(-scrollY)+"px";
       document.body.style.position="fixed";
       document.body.style.left="0";document.body.style.right="0";
-      var first=nav&&nav.querySelector("a");
-      if(first)first.focus({preventScroll:true});
     }else{
       document.body.classList.remove("menu-locked");
       document.body.style.position="";document.body.style.top="";
