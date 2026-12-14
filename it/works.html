@@ -19,7 +19,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Zen+Old+Mincho:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=133">
+<link rel="stylesheet" href="../style.css?v=134">
 </head><body>
 <header class="site-header">
   <a class="logo" href="../it/">Ryoma Chikami</a>
@@ -32,13 +32,13 @@
   <span class="lang-switch"><a href="../works.html" data-lang="en">EN</a><a href="../ja/works.html" data-lang="ja">JP</a><a href="../it/works.html" data-lang="it" class="active">IT</a></span>
   <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
   <div class="filters" role="group" aria-label="Filter">
-    <button class="active" data-filter="all">All</button>
-    <button data-filter="furniture">Arredamento</button>
-    <button data-filter="object">Oggetto</button>
-    <button data-filter="award">Premi</button>
+    <button type="button" class="active" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="furniture" aria-pressed="false">Arredamento</button>
+    <button type="button" data-filter="object" aria-pressed="false">Oggetto</button>
+    <button type="button" data-filter="award" aria-pressed="false">Premi</button>
     <span class="view-toggle" role="group" aria-label="View">
-      <button class="active" data-view="list">List</button>
-      <button data-view="tile">Tile</button>
+      <button type="button" class="active" data-view="list" aria-pressed="true">List</button>
+      <button type="button" data-view="tile" aria-pressed="false">Tile</button>
     </span>
   </div>
 </header>
@@ -88,6 +88,6 @@
   </section>
 </main>
 <footer><p>© <span class="year">2026</span> Ryoma Chikami</p></footer>
-<script src="../script.js?v=27"></script>
+<script src="../script.js?v=28"></script>
 </body>
 </html>

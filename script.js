@@ -2,53 +2,50 @@
   // Footer year
   var y = new Date().getFullYear();
   document.querySelectorAll(".year").forEach(function(el){ el.textContent = y; });
-  // Remember language choice (switcher itself is plain links to per-language URLs)
-  document.querySelectorAll(".lang-switch a").forEach(function(a){
-    a.addEventListener("click", function(){
-      try { localStorage.setItem("portfolio-lang", a.getAttribute("data-lang")); } catch(e) {}
-    });
-  });
-  // Works filter
+  // Works filter + List/Tile view toggle
   var buttons = document.querySelectorAll(".filters button[data-filter]");
   var cards = document.querySelectorAll(".card");
-  buttons.forEach(function(btn){
-    btn.addEventListener("click", function(){
-      buttons.forEach(function(b){ b.classList.remove("active"); });
-      btn.classList.add("active");
-      var f = btn.getAttribute("data-filter");
-      cards.forEach(function(c){
-        var tags = (c.getAttribute("data-tags") || "").split(" ");
-        c.hidden = !(f === "all" || tags.indexOf(f) !== -1);
-        c.classList.remove("card--centered");
-      });
-    });
-  });
-  // Works List/Tile view toggle
   var viewBtns = document.querySelectorAll(".view-toggle button[data-view]");
   var worksMain = document.querySelector(".works-main");
+  var savedFilter = "all";
+  function updateParallax(){
+    if (window.__parallaxUpdate) window.__parallaxUpdate();
+  }
+  function applyFilter(f){
+    buttons.forEach(function(b){
+      var on = b.getAttribute("data-filter") === f;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    cards.forEach(function(c){
+      var tags = (c.getAttribute("data-tags") || "").split(" ");
+      c.hidden = !(f === "all" || tags.indexOf(f) !== -1);
+    });
+    updateParallax();
+  }
   function setView(v, save){
     if (!worksMain) return;
     worksMain.classList.toggle("is-tile", v === "tile");
-    viewBtns.forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-view") === v); });
+    viewBtns.forEach(function(b){
+      var on = b.getAttribute("data-view") === v;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
     if (save !== false) { try { localStorage.setItem("portfolio-view", v); } catch(e) {} }
+    updateParallax();
   }
+  buttons.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      savedFilter = btn.getAttribute("data-filter");
+      applyFilter(savedFilter);
+    });
+  });
   viewBtns.forEach(function(b){
     b.addEventListener("click", function(){ setView(b.getAttribute("data-view")); });
   });
   // On mobile the filter/view controls are hidden, so never leave the list
   // stuck in Tile or filtered state there; restore both back on PC widths.
   var mqDesktop = window.matchMedia("(min-width:761px)");
-  var savedFilter = "all";
-  function applyFilter(f){
-    buttons.forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-filter") === f); });
-    cards.forEach(function(c){
-      var tags = (c.getAttribute("data-tags") || "").split(" ");
-      c.hidden = !(f === "all" || tags.indexOf(f) !== -1);
-    });
-  }
-  buttons.forEach(function(btn){
-    btn.addEventListener("click", function(){ savedFilter = btn.getAttribute("data-filter"); });
-  });
   function applyResponsiveState(){
     if (!worksMain) return;
     if (mqDesktop.matches) {
@@ -139,6 +136,7 @@
     });
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.__parallaxUpdate = function(){ requestAnimationFrame(update); };
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
   update();
@@ -165,7 +163,7 @@
       document.body.classList.remove("menu-locked");
       document.body.style.position="";document.body.style.top="";
       document.body.style.left="";document.body.style.right="";
-      window.scrollTo(0,scrollY);
+      window.scrollTo({top:scrollY,behavior:"instant"});
       btn.focus({preventScroll:true});
     }
   }
