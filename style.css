@@ -58,7 +58,7 @@ footer{padding:26px var(--pad-x);font-size:12px;color:var(--muted);letter-spacin
 .spec tr:first-child td{padding-top:0}
 .spec th{font-weight:500;color:var(--muted);width:150px;letter-spacing:.08em;border-right:1px solid var(--line);padding-right:18px}
 .spec td{padding-left:18px}
-.prevnext{margin-top:48px;padding-top:21px;font-size:13px;color:var(--muted)}
+.prevnext{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .prevnext span{display:block;color:var(--ink);font-size:14px;margin-top:2px}
 .prevnext .next{margin-left:auto;text-align:right}
 .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}
@@ -554,5 +554,4 @@ main.work{animation:none}
 .history-date{display:inline-block;width:3.75em;text-indent:0;white-space:nowrap}
 }
 
-/* v144: remove the rule above Prev/Next Work navigation; padding-top
-   absorbs the former 1px border so the links keep their position. */
+/* v145: restore the rule above Prev/Next Work navigation (reverts v144). */
