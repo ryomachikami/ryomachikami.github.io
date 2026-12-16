@@ -21,6 +21,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Zen+Old+Mincho:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css?v=135">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "STOCK STOOL", "creator": {"@type": "Person", "name": "Ryoma Chikami"}, "material": "Hinoki Plywood", "dateCreated": "2026"}</script>
+<link rel="preload" as="image" href="../images/stock-main.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="../images/stock-sub.jpg" fetchpriority="low">
 </head><body>
 <header class="site-header">
   <a class="logo" href="../">Ryoma Chikami</a>
@@ -35,8 +37,8 @@
 </header>
 <main class="work">
   <div class="gallery">
-    <div class="g-item g-item-main"><img class="g-main" fetchpriority="high" src="../images/stock-main.jpg" alt="STOCK STOOL — Hinoki Plywood"></div>
-    <div class="g-item g-item-fill"><img class="g-sub" src="../images/stock-sub.jpg" alt="STOCK STOOL — Hinoki Plywood" loading="lazy"></div>
+    <div class="g-item g-item-main"><img class="g-main" fetchpriority="high" decoding="async" src="../images/stock-main.jpg" alt="STOCK STOOL — Hinoki Plywood"></div>
+    <div class="g-item g-item-fill"><img class="g-sub" src="../images/stock-sub.jpg" alt="STOCK STOOL — Hinoki Plywood" loading="eager" fetchpriority="low" decoding="async"></div>
   </div>
   <div class="work-cols">
     <div class="work-text">
