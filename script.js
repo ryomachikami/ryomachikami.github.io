@@ -177,3 +177,47 @@
   window.addEventListener("pageshow",function(){setOpen(false);});
   window.addEventListener("popstate",function(){setOpen(false);});
 })();
+// Work detail: if the last line of the description holds only a few characters,
+// tighten letter-spacing slightly (max -0.02em) to pull it back onto the previous line.
+(function(){
+  var els=document.querySelectorAll(".work .desc");
+  if(!els.length)return;
+  var MAX_TIGHTEN=0.02, STEP=0.005;
+  function linesOf(el){
+    var range=document.createRange();
+    range.selectNodeContents(el);
+    var rects=range.getClientRects(), lines=[];
+    for(var i=0;i<rects.length;i++){
+      if(rects[i].width===0)continue;
+      var found=null;
+      for(var j=0;j<lines.length;j++){ if(Math.abs(lines[j].top-rects[i].top)<2){found=lines[j];break;} }
+      if(found){ found.width=Math.max(found.width,rects[i].right-lines[j].left); }
+      else lines.push({top:rects[i].top,left:rects[i].left,width:rects[i].width});
+    }
+    return lines;
+  }
+  function adjust(el){
+    el.style.letterSpacing="";
+    var cs=getComputedStyle(el);
+    var fontSize=parseFloat(cs.fontSize);
+    var base=cs.letterSpacing==="normal"?0:parseFloat(cs.letterSpacing);
+    var lines=linesOf(el);
+    if(lines.length<2)return;
+    var last=lines[lines.length-1];
+    /* only when the final line is a few characters (<= ~4 full-width chars) */
+    if(last.width>fontSize*4)return;
+    var target=lines.length-1;
+    for(var t=STEP;t<=MAX_TIGHTEN+1e-9;t+=STEP){
+      el.style.letterSpacing=(base/fontSize-t).toFixed(4)+"em";
+      if(linesOf(el).length<=target)return; /* pulled back: keep */
+    }
+    el.style.letterSpacing=""; /* could not pull back: restore */
+  }
+  function run(){ els.forEach(adjust); }
+  var timer=null;
+  window.addEventListener("resize",function(){
+    clearTimeout(timer); timer=setTimeout(run,120);
+  });
+  run();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);
+})();
