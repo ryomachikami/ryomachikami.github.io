@@ -135,15 +135,24 @@
     }
     function listen() { window.addEventListener("devicemotion", onMotion); }
     if (typeof DeviceMotionEvent.requestPermission === "function") {
-      // iOS: permission must come from a user gesture. Ask on the first
-      // tap that is not a language link, so navigation is never blocked.
-      var asked = false;
-      document.addEventListener("pointerdown", function (e) {
-        if (asked || e.target.closest("a")) return;
-        asked = true;
+      // iOS: permission must come from a user gesture, and pointerdown
+      // does not reliably count as one — ask from click instead.
+      // Ask on a tap that is not a language link, so navigation is
+      // never blocked. If the request fails or is denied, a later tap
+      // may retry, but rapid taps must not stack dialogs.
+      var asking = false, granted = false, lastAsk = 0;
+      document.addEventListener("click", function (e) {
+        if (granted || asking || e.target.closest("a")) return;
+        var now = Date.now();
+        if (now - lastAsk < 2000) return;
+        lastAsk = now;
+        asking = true;
         DeviceMotionEvent.requestPermission().then(function (state) {
-          if (state === "granted") listen();
-        }).catch(function () { /* denied: 5-tap egg still works */ });
+          asking = false;
+          if (state === "granted") { granted = true; listen(); }
+        }).catch(function () {
+          asking = false; /* denied: next tap may retry; 5-tap egg still works */
+        });
       });
     } else {
       listen();
