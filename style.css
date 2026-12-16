@@ -524,21 +524,19 @@ main.work{animation:none}
 /* v136-v137: EN/IT body text as a justified block (JA unchanged) */
 :lang(en) .work .desc,:lang(it) .work .desc,:lang(en) .about-text,:lang(it) .about-text,:lang(en) .contact-text,:lang(it) .contact-text{text-align:justify;text-justify:inter-word;hyphens:auto;letter-spacing:-0.01em;word-spacing:-0.02em}
 
-/* v140: frosted-glass sticky header (trial, replacing v138-v139 transparent
-   + mix-blend-mode:difference inversion). Semi-opaque white with
-   backdrop blur so content scrolling underneath reads blurred; no shadow.
-   Type returns to normal ink/muted. To revert to the inversion version,
-   restore mix-blend-mode:difference + white/#8a8a8a type and drop the
-   background/backdrop-filter below (css v139).
-   Mobile menu open: glass off, so backdrop-filter does not become the
-   containing block for the fixed full-screen overlay nav. */
-.site-header{pointer-events:none;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:none;color:var(--ink)}
+/* v146: colour-inversion sticky header (restores v139, replacing the
+   v140 frosted-glass trial). Transparent header with
+   mix-blend-mode:difference: white type inverts whatever scrolls
+   underneath, inactive items are mid grey so the hierarchy survives
+   inversion. Mobile menu open: blend off, normal ink/muted on the
+   white full-screen overlay. */
+.site-header{pointer-events:none;background:transparent;mix-blend-mode:difference;color:#fff}
 .site-header a,.site-header button{pointer-events:auto}
-.site-header nav a,.site-header .lang-switch a,.site-header .filters button{color:var(--muted)}
-.site-header .logo,.site-header nav a.active,.site-header .lang-switch a.active,.site-header .filters button.active{color:var(--ink)}
-.menu-toggle span{background:var(--ink)}
-.site-header a:focus-visible,.site-header button:focus-visible{outline-color:var(--ink)}
-.site-header.menu-open{pointer-events:auto;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--ink)}
+.site-header nav a,.site-header .lang-switch a,.site-header .filters button{color:#8a8a8a}
+.site-header .logo,.site-header nav a.active,.site-header .lang-switch a.active,.site-header .filters button.active{color:#fff}
+.menu-toggle span{background:#fff}
+.site-header a:focus-visible,.site-header button:focus-visible{outline-color:#fff}
+.site-header.menu-open{pointer-events:auto;background:transparent;mix-blend-mode:normal;color:var(--ink)}
 .site-header.menu-open .logo{color:var(--ink)}
 .site-header.menu-open nav a{color:var(--muted)}
 .site-header.menu-open nav a.active{color:var(--ink)}
