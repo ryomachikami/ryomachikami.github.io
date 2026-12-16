@@ -1,4 +1,4 @@
-/* style.css v134 */
+/* style.css v138 */
 /* Ryoma Chikami portfolio — consolidated stylesheet (v123)
    Duplicate selectors/media blocks merged; cascade order preserved.
    Header: CSS Grid, identical on all pages; Works filters = row 2. */
@@ -423,7 +423,7 @@ main{animation:none}
 @media (max-width:760px){
 .site-header .filters{animation:none}
 }
-.site-header{display:grid;align-items:baseline;padding:var(--header-top) var(--pad-x) 0;position:sticky;top:0;z-index:40;background:var(--bg);width:100%;height:auto;box-sizing:border-box;row-gap:16px;column-gap:24px;min-height:0}
+.site-header{display:grid;align-items:baseline;padding:var(--header-top) var(--pad-x) 0;position:sticky;top:0;z-index:40;background:transparent;width:100%;height:auto;box-sizing:border-box;row-gap:16px;column-gap:24px;min-height:0}
 .site-header .logo{grid-area:1/1;white-space:nowrap}
 .site-header nav{display:flex;white-space:nowrap;min-width:0}
 .site-header .lang-switch{display:flex;white-space:nowrap;justify-self:end}
@@ -523,3 +523,13 @@ main.work{animation:none}
 }
 /* v136-v137: EN/IT body text as a justified block (JA unchanged) */
 :lang(en) .work .desc,:lang(it) .work .desc,:lang(en) .about-text,:lang(it) .about-text,:lang(en) .contact-text,:lang(it) .contact-text{text-align:justify;text-justify:inter-word;hyphens:auto;letter-spacing:-0.01em;word-spacing:-0.02em}
+
+/* v138: transparent sticky header — content scrolls underneath.
+   Pointer events pass through empty header area; only links/buttons capture.
+   Soft white halo keeps type legible over images (invisible on white). */
+.site-header{pointer-events:none}
+.site-header a,.site-header button{pointer-events:auto}
+.site-header .logo,.site-header nav a,.site-header .lang-switch a,.site-header .filters button{text-shadow:0 0 12px rgba(255,255,255,.95),0 0 5px rgba(255,255,255,.95),0 0 2px rgba(255,255,255,.9)}
+.menu-toggle span{box-shadow:0 0 6px rgba(255,255,255,.95),0 0 3px rgba(255,255,255,.95)}
+.site-header.menu-open{pointer-events:auto}
+.site-header.menu-open nav a{text-shadow:none}
