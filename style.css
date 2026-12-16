@@ -549,3 +549,12 @@ main.work{animation:none}
 @media (max-width:760px){
 .works-main .grid,.works-main.is-tile .grid{gap:0}
 }
+
+/* v142: mobile About history hanging indent — wrapped lines align with the
+   exhibition/competition name head (after the year), one-line items unchanged.
+   Undated awards stay flush left. */
+@media (max-width:760px){
+.history li{padding-left:3.75em;text-indent:-3.75em}
+.history li.no-date{padding-left:0;text-indent:0}
+.history-date{display:inline-block;width:3.75em;text-indent:0;white-space:nowrap}
+}
