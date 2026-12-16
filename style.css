@@ -545,11 +545,6 @@ main.work{animation:none}
 .site-header.menu-open .menu-toggle span{background:var(--ink)}
 .site-header.menu-open a:focus-visible,.site-header.menu-open button:focus-visible{outline-color:var(--ink)}
 
-/* v141: mobile Works images touch (no gap); side padding stays 20px */
-@media (max-width:760px){
-.works-main .grid,.works-main.is-tile .grid{gap:0}
-}
-
 /* v142: mobile About history hanging indent — wrapped lines align with the
    exhibition/competition name head (after the year), one-line items unchanged.
    Undated awards stay flush left. */
