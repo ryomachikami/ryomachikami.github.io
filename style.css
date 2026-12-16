@@ -544,3 +544,8 @@ main.work{animation:none}
 .site-header.menu-open nav a.active{color:var(--ink)}
 .site-header.menu-open .menu-toggle span{background:var(--ink)}
 .site-header.menu-open a:focus-visible,.site-header.menu-open button:focus-visible{outline-color:var(--ink)}
+
+/* v141: mobile Works images touch (no gap); side padding stays 20px */
+@media (max-width:760px){
+.works-main .grid,.works-main.is-tile .grid{gap:0}
+}
