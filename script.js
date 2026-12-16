@@ -116,6 +116,39 @@
     timer = setTimeout(function () { taps = 0; }, 1600);
     if (taps >= 5) { taps = 0; fall(); }
   });
+  // Shake the phone and the leaves fall (mobile home only).
+  // Like shaking a tree: the gesture and the phenomenon match.
+  if (window.matchMedia("(max-width:760px)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      typeof DeviceMotionEvent !== "undefined") {
+    var lastShake = 0, px = null, py = null, pz = null;
+    function onMotion(e) {
+      var a = e.acceleration;
+      if (!a || a.x === null) a = e.accelerationIncludingGravity;
+      if (!a || a.x === null) return;
+      if (px !== null) {
+        var delta = Math.abs(a.x - px) + Math.abs(a.y - py) + Math.abs(a.z - pz);
+        var now = Date.now();
+        if (delta > 32 && now - lastShake > 3500) { lastShake = now; fall(); }
+      }
+      px = a.x; py = a.y; pz = a.z;
+    }
+    function listen() { window.addEventListener("devicemotion", onMotion); }
+    if (typeof DeviceMotionEvent.requestPermission === "function") {
+      // iOS: permission must come from a user gesture. Ask on the first
+      // tap that is not a language link, so navigation is never blocked.
+      var asked = false;
+      document.addEventListener("pointerdown", function (e) {
+        if (asked || e.target.closest("a")) return;
+        asked = true;
+        DeviceMotionEvent.requestPermission().then(function (state) {
+          if (state === "granted") listen();
+        }).catch(function () { /* denied: 5-tap egg still works */ });
+      });
+    } else {
+      listen();
+    }
+  }
 })();
 
 /* Works parallax: images drift slightly slower than scroll */
