@@ -521,5 +521,5 @@ main.work{animation:none}
 @media (prefers-reduced-motion:reduce){
 .work .gallery,.work h1,.work .concept,.work .desc,.work .spec,.work .prevnext{animation:none}
 }
-/* v136: EN/IT work detail description as a justified block (JA unchanged) */
-:lang(en) .work .desc,:lang(it) .work .desc{text-align:justify;text-justify:inter-word;hyphens:auto;letter-spacing:-0.01em;word-spacing:-0.02em}
+/* v136-v137: EN/IT body text as a justified block (JA unchanged) */
+:lang(en) .work .desc,:lang(it) .work .desc,:lang(en) .about-text,:lang(it) .about-text,:lang(en) .contact-text,:lang(it) .contact-text{text-align:justify;text-justify:inter-word;hyphens:auto;letter-spacing:-0.01em;word-spacing:-0.02em}

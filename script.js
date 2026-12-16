@@ -177,10 +177,10 @@
   window.addEventListener("pageshow",function(){setOpen(false);});
   window.addEventListener("popstate",function(){setOpen(false);});
 })();
-// Work detail: if the last line of the description holds only a few characters,
+// Body text: if the last line of a paragraph holds only a few characters,
 // tighten letter-spacing slightly (max -0.02em) to pull it back onto the previous line.
 (function(){
-  var els=document.querySelectorAll(".work .desc");
+  var els=document.querySelectorAll(".work .desc,.about-text,.contact-text");
   if(!els.length)return;
   var MAX_TIGHTEN=0.02, STEP=0.005;
   function linesOf(el){
