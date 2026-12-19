@@ -819,3 +819,19 @@ main.work{display:grid;grid-template-columns:68% 32%;align-items:start;gap:0;pad
 /* v174: prevnext rule lightened (owner: looked darker than before):
    #101010 under difference blend on white renders #efefef,
    lighter than the original --line #e4e4e4. Text unchanged. */
+
+/* v175: PC detail image top aligns with Works list first image
+   top (owner request 2026-12-19 evening): Works image starts
+   below the header (measured y=123 at 1440px, 120 at 1024,
+   116 at 800 = header height + 20px grid margin). Detail main
+   gets the same top offset instead of y=0; right-column title
+   starts on the same line (padding-top matched), like Works
+   card titles aligning with image tops. */
+@media (min-width:761px){
+main.work{padding-top:calc(107px + 1.25vw)}
+.work .work-cols{padding-top:calc(107px + 1.25vw)}
+}
+@media (min-width:1201px){
+main.work{padding-top:123px}
+.work .work-cols{padding-top:123px}
+}
