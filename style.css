@@ -477,7 +477,7 @@ main{animation:none}
 .site-header nav{margin-left:0;justify-self:start}
 }
 @media (min-width:1201px){
-:root{--nav-gap:clamp(12px,2vw,40px);--nav-offset:calc(10.8em + 3*var(--nav-gap));--header-col:clamp(calc(62vw - 100px),calc(62vw - 100px + (100vw - 1201px)*1.17),calc(68vw - 62px))}
+:root{--nav-gap:clamp(8px,calc((100vw - 1201px)*0.085 + 8px),40px);--nav-offset:calc(10.8em + 3*var(--nav-gap));--header-col:calc(68vw - 52px)}
 .site-header nav{gap:var(--nav-gap)}
 .site-header nav a{flex:0 0 auto}
 .site-header nav a:nth-child(1){width:3.3em}
@@ -663,3 +663,12 @@ main.work{display:flex;flex-direction:column;gap:8px}
 .works-main:not(.is-tile) .card{margin-bottom:0}
 .work .g-track{gap:0}
 }
+
+/* v163: PC (>=1201px) HOME left edge aligned to Works image right
+   edge (68% line): --header-col 68vw-52px (pad 40 + gap 12), so
+   nav starts exactly at 68vw. Card title follows via existing
+   --header-col formula, keeping CONTACT left = title left.
+   --nav-gap tightened near 1201px so CONTACT clears the language
+   switch (IT is widest). 761-1200px unchanged: nav is row 2 and
+   starting at 68% would overflow (nav ~330px vs 207px available
+   at 761px). */
