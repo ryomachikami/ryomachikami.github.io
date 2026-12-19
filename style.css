@@ -638,3 +638,12 @@ main.work{display:flex;flex-direction:column;gap:8px}
 }
 
 /* v157: ink #1a1a1a -> #333333 (dark grey); muted #767676 kept; header inversion unchanged. */
+
+/* v158: mobile body text 1px smaller (owner request 2026-12-19).
+   Latin (EN/IT) 15px -> 14px, Japanese 14px -> 13px, for detail
+   concept/desc, About text and Contact body. Titles, nav, spec,
+   history unchanged; PC unchanged. */
+@media (max-width:760px){
+.work .concept,.work .desc,.about-text,.contact p{font-size:14px}
+:lang(ja) .work .concept,:lang(ja) .work .desc,:lang(ja) .about-text,:lang(ja) .contact p{font-size:13px}
+}
