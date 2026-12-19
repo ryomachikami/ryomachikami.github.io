@@ -793,3 +793,6 @@ main.work{display:grid;grid-template-columns:68% 32%;align-items:start;gap:0;pad
 @media (min-width:761px){
 .work .work-cols .prevnext{margin:120px 0 0;padding:20px 0 0}
 }
+
+/* v172: prev/next work titles removed (owner request
+   2026-12-19 evening): label only, all languages + mobile. */
