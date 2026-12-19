@@ -60,15 +60,39 @@
   }
   applyResponsiveState();
   if (mqDesktop.addEventListener) mqDesktop.addEventListener("change", applyResponsiveState);
-  // Lightbox
+  // Lightbox (accessible modal, v41): close button, Escape, focus
+  // return, scroll lock, Tab stays on the close button.
   var lb = document.querySelector(".lightbox");
   if (lb) {
     var lbImg = lb.querySelector("img");
+    var lbClose = lb.querySelector(".lightbox-close");
+    var lbReturn = null, lbScrollY = 0;
+    function lbOpen(img){
+      lbReturn = img; lbScrollY = window.scrollY;
+      lbImg.src = img.src; lbImg.alt = img.alt; lb.hidden = false;
+      document.body.style.overflow = "hidden";
+      if (lbClose) lbClose.focus({preventScroll:true});
+    }
+    function lbShut(){
+      if (lb.hidden) return;
+      lb.hidden = true; lbImg.removeAttribute("src");
+      document.body.style.overflow = "";
+      window.scrollTo({top:lbScrollY,behavior:"instant"});
+      if (lbReturn) lbReturn.focus({preventScroll:true});
+    }
     document.querySelectorAll(".gallery img").forEach(function(img){
-      img.addEventListener("click", function(){ lbImg.src = img.src; lbImg.alt = img.alt; lb.hidden = false; });
+      img.addEventListener("click", function(){ lbOpen(img); });
+      img.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); lbOpen(img); }
+      });
     });
-    lb.addEventListener("click", function(){ lb.hidden = true; lbImg.removeAttribute("src"); });
-    document.addEventListener("keydown", function(e){ if (e.key === "Escape") { lb.hidden = true; lbImg.removeAttribute("src"); } });
+    lb.addEventListener("click", function(e){ if (e.target === lb || e.target === lbImg) lbShut(); });
+    if (lbClose) lbClose.addEventListener("click", lbShut);
+    document.addEventListener("keydown", function(e){
+      if (lb.hidden) return;
+      if (e.key === "Escape") lbShut();
+      else if (e.key === "Tab") { e.preventDefault(); if (lbClose) lbClose.focus({preventScroll:true}); }
+    });
   }
 })();
 
@@ -183,24 +207,31 @@
   window.addEventListener("resize", onScroll);
   update();
 })();
-// Mobile hamburger menu (full-screen overlay)
+// Mobile hamburger menu (full-screen overlay; focus trap + inert
+// background, v41). Focus moves into the menu only when opened by
+// keyboard, so tap-open shows no focus rectangle on iOS.
 (function(){
   var btn=document.querySelector(".menu-toggle");
   var header=document.querySelector(".site-header");
   if(!btn||!header)return;
-  var nav=header.querySelector("nav");
   var scrollY=0;
-  function setOpen(open){
+  function background(){ return document.querySelectorAll("main, footer"); }
+  function setOpen(open, viaKeyboard){
     var was=header.classList.contains("menu-open");
     if(open===was)return;
     header.classList.toggle("menu-open",open);
     btn.setAttribute("aria-expanded",open?"true":"false");
+    background().forEach(function(el){ if(open){el.setAttribute("inert","");}else{el.removeAttribute("inert");} });
     if(open){
       scrollY=window.scrollY;
       document.body.classList.add("menu-locked");
       document.body.style.top=(-scrollY)+"px";
       document.body.style.position="fixed";
       document.body.style.left="0";document.body.style.right="0";
+      if(viaKeyboard){
+        var first=header.querySelector("nav a");
+        if(first)first.focus({preventScroll:true});
+      }
     }else{
       document.body.classList.remove("menu-locked");
       document.body.style.position="";document.body.style.top="";
@@ -209,13 +240,21 @@
       btn.focus({preventScroll:true});
     }
   }
-  btn.addEventListener("click",function(){setOpen(!header.classList.contains("menu-open"));});
+  btn.addEventListener("click",function(e){setOpen(!header.classList.contains("menu-open"), e.detail===0);});
   document.addEventListener("keydown",function(e){
+    if(!header.classList.contains("menu-open"))return;
     if(e.key==="Escape")setOpen(false);
+    else if(e.key==="Tab"){
+      var items=Array.prototype.slice.call(header.querySelectorAll("nav a, .menu-toggle, .logo"));
+      if(!items.length)return;
+      var first=items[0], last=items[items.length-1];
+      if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus({preventScroll:true});}
+      else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus({preventScroll:true});}
+    }
   });
-  window.addEventListener("resize",function(){
-    if(window.innerWidth>760)setOpen(false);
-  });
+  var mqMenu=window.matchMedia("(min-width:761px)");
+  function onMq(){ if(mqMenu.matches)setOpen(false); }
+  if(mqMenu.addEventListener)mqMenu.addEventListener("change",onMq);
   window.addEventListener("pageshow",function(){setOpen(false);});
   window.addEventListener("popstate",function(){setOpen(false);});
 })();
@@ -264,47 +303,79 @@
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);
 })();
 
-// Work detail gallery: horizontal slider on mobile only (drag/swipe + indicator).
-// PC (>=761px): vertical stack, no slider (v169); lightbox click kept.
+// Work detail gallery (v41): initialised once, mode follows the
+// breakpoint. Mobile (<=760px): horizontal slider, dots, keyboard.
+// PC (>=761px): vertical stack, every image click/keyboard enlarges
+// (lightbox); no slider, no click zones. Crossing the breakpoint
+// without reload resets slider state and carousel semantics.
 (function(){
   var gallery=document.querySelector(".work .gallery");
   if(!gallery)return;
-  if(window.matchMedia("(min-width:761px)").matches)return;
   var track=gallery.querySelector(".g-track");
   var items=Array.prototype.slice.call(track.querySelectorAll(".g-item"));
   if(items.length<2)return;
   var dotsBox=gallery.querySelector(".g-dots");
-  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var mqPC=window.matchMedia("(min-width:761px)");
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+  var lang=(document.documentElement.lang||"en").slice(0,2);
+  var imgWord={en:"Image",ja:"画像",it:"Immagine"}[lang]||"Image";
   var dots=items.map(function(_,i){
     var b=document.createElement("button");
-    b.type="button"; b.setAttribute("aria-label","Image "+(i+1));
+    b.type="button"; b.setAttribute("aria-label",imgWord+" "+(i+1));
     b.addEventListener("click",function(){ go(i); });
     dotsBox.appendChild(b); return b;
   });
-  function step(){ return track.clientWidth; }
-  function index(){ return Math.max(0,Math.min(items.length-1,Math.round(track.scrollLeft/step()))); }
+  function step(){ return items[0].offsetWidth || track.clientWidth; }
+  function index(){
+    var best=0, bestDist=Infinity;
+    items.forEach(function(it,i){
+      var d=Math.abs(it.offsetLeft-track.scrollLeft);
+      if(d<bestDist){bestDist=d;best=i;}
+    });
+    return best;
+  }
   function go(i){
+    if(mqPC.matches)return;
     i=Math.max(0,Math.min(items.length-1,i));
-    track.scrollTo({left:i*step(),behavior:reduced?"auto":"smooth"});
+    track.scrollTo({left:items[i].offsetLeft,behavior:reduced.matches?"auto":"smooth"});
   }
   function sync(){
     var i=index();
-    dots.forEach(function(d,j){ d.classList.toggle("active",j===i); });
+    dots.forEach(function(d,j){
+      d.classList.toggle("active",j===i);
+      if(j===i)d.setAttribute("aria-current","true");else d.removeAttribute("aria-current");
+    });
+  }
+  function applyMode(){
+    if(mqPC.matches){
+      gallery.removeAttribute("aria-roledescription");
+      gallery.removeAttribute("tabindex");
+      track.scrollLeft=0;
+      track.classList.remove("dragging");
+      delete gallery.dataset.zone;
+      dragging=false; moved=0;
+    }else{
+      gallery.setAttribute("aria-roledescription","carousel");
+      gallery.setAttribute("tabindex","0");
+      sync();
+    }
   }
   gallery.addEventListener("keydown",function(e){
+    if(mqPC.matches)return;
     if(e.key==="ArrowRight"){ e.preventDefault(); go(index()+1); }
     else if(e.key==="ArrowLeft"){ e.preventDefault(); go(index()-1); }
   });
   var ticking=false;
   track.addEventListener("scroll",function(){
-    if(ticking)return; ticking=true;
+    if(ticking||mqPC.matches)return; ticking=true;
     requestAnimationFrame(function(){ ticking=false; sync(); });
   },{passive:true});
-  window.addEventListener("resize",sync);
+  window.addEventListener("resize",function(){ if(!mqPC.matches)sync(); });
+  if(mqPC.addEventListener)mqPC.addEventListener("change",applyMode);
   // Pointer drag for mouse; touch keeps native swipe scrolling.
   var dragging=false,startX=0,startScroll=0,moved=0;
   track.addEventListener("pointerdown",function(e){
-    if(e.pointerType!=="mouse")return;
+    if(mqPC.matches||e.pointerType!=="mouse")return;
     dragging=true; moved=0; startX=e.clientX; startScroll=track.scrollLeft;
     track.classList.add("dragging");
   });
@@ -322,28 +393,7 @@
   track.addEventListener("click",function(e){
     if(Math.abs(moved)>6){ e.stopPropagation(); e.preventDefault(); moved=0; }
   },true);
-  // PC click zones (owner request 2026-12-19): left 1/8 = previous,
-  // right 1/8 = next, centre 6/8 = lightbox (img click, unchanged).
-  // Ends stop (go() clamps), matching keyboard/drag behaviour.
-  var mqPC=window.matchMedia("(min-width:761px)");
-  function zone(e){
-    var r=gallery.getBoundingClientRect();
-    var x=(e.clientX-r.left)/r.width;
-    return x<1/8?"left":(x>7/8?"right":"center");
-  }
-  track.addEventListener("click",function(e){
-    if(!mqPC.matches)return;
-    var z=zone(e);
-    if(z==="center")return; /* lightbox */
-    e.stopPropagation(); e.preventDefault();
-    go(index()+(z==="right"?1:-1));
-  },true);
-  gallery.addEventListener("mousemove",function(e){
-    if(!mqPC.matches)return;
-    gallery.dataset.zone=zone(e);
-  });
-  gallery.addEventListener("mouseleave",function(){ delete gallery.dataset.zone; });
-  sync();
+  applyMode();
 })();
 
 

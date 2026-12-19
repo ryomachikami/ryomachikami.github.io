@@ -18,18 +18,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Zen+Old+Mincho:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=183">
+<link rel="stylesheet" href="style.css?v=184">
 </head><body>
 <header class="site-header">
   <a class="logo" href="./">Ryoma Chikami</a>
-  <nav id="site-nav">
+  <nav id="site-nav" aria-label="Primary">
       <a href="./">Home</a>
       <a href="works.html">Works</a>
-      <a href="about.html" class="active">About</a>
+      <a href="about.html" class="active" aria-current="page">About</a>
       <a href="contact.html">Contact</a>
   </nav>
-  <span class="lang-switch"><a href="about.html" data-lang="en" class="active">EN</a><a href="ja/about.html" data-lang="ja">JP</a><a href="it/about.html" data-lang="it">IT</a></span>
+  <span class="lang-switch"><a href="about.html" data-lang="en" class="active" aria-current="true">EN</a><a href="ja/about.html" data-lang="ja">JP</a><a href="it/about.html" data-lang="it">IT</a></span>
   <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
 </header>
 <main class="about">
@@ -60,6 +61,6 @@
   </ul>
 </main>
 <footer><p>© <span class="year">2026</span> Ryoma Chikami</p></footer>
-<script src="script.js?v=40"></script>
+<script src="script.js?v=41"></script>
 </body>
 </html>

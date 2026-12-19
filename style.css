@@ -1037,3 +1037,16 @@ html:lang(it){--card-offset:min(calc(3*var(--nav-equal-gap) + 9.2*var(--nav-font
 @media (min-width:761px) and (max-width:1100px){
 .work .work-cols{padding-bottom:40px}
 }
+
+/* v184: accessibility pass from the 2026-12-19 instruction sheet.
+   Lightbox close button (visual: quiet x top-right), keyboard
+   focus ring on gallery images, larger dot tap area on mobile
+   (line position unchanged: taller button, container lowered
+   by the same 4px). No layout/colour changes elsewhere. */
+.lightbox-close{position:absolute;top:18px;right:22px;width:44px;height:44px;background:none;border:none;color:#fff;font-size:28px;line-height:1;cursor:pointer;font-family:var(--font)}
+.lightbox-close:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.gallery img:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+@media (max-width:760px){
+.g-dots{bottom:4px}
+.g-dots button{height:24px}
+}
