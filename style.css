@@ -992,3 +992,16 @@ html:lang(it) .work .work-cols{padding-left:min(var(--nav-equal-gap),max(0px,cal
 html:lang(it){--card-offset:min(calc(3*var(--nav-equal-gap) + 9.2*var(--nav-font)),calc(32% - 64px))}
 .works-main:not(.is-tile) .card-body{left:calc(68% + var(--card-offset))}
 }
+
+/* v181: PC Prev/Next top rule matches the mobile rule colour
+   (owner request 2026-12-19 evening). Mobile rule is
+   var(--line) #e4e4e4. The PC block carries mix-blend-mode:
+   difference, but inside the animated (transformed) detail
+   column the blend does not invert against the page, so the
+   v173 source #101010 rendered as a near-black line on PC
+   while mobile showed light #e4e4e4. Setting the same
+   #e4e4e4 directly renders identically on both (verified by
+   pixel sampling: PC line row = 228,228,228). */
+@media (min-width:761px){
+.work .work-cols .prevnext{border-top-color:#e4e4e4}
+}
