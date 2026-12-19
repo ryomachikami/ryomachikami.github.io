@@ -19,7 +19,7 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Zen+Old+Mincho:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../style.css?v=146">
+<link rel="stylesheet" href="../../style.css?v=147">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Axis Stool", "creator": {"@type": "Person", "name": "Ryoma Chikami"}, "material": "Metal", "dateCreated": "2026"}</script>
 <link rel="preload" as="image" href="../../images/axis-main.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="../../images/axis-sub.jpg" fetchpriority="low">
@@ -36,9 +36,16 @@
   <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
 </header>
 <main class="work">
-  <div class="gallery">
-    <div class="g-item g-item-main"><img class="g-main" fetchpriority="high" decoding="async" src="../../images/axis-main.jpg" alt="Axis Stool — Metal"></div>
-    <div class="g-item g-item-fill"><img class="g-sub" src="../../images/axis-sub.jpg" alt="Axis Stool — Metal" loading="eager" fetchpriority="low" decoding="async"></div>
+  <div class="gallery" role="region" aria-roledescription="carousel" aria-label="Axis Stool" tabindex="0">
+    <div class="g-track">
+      <div class="g-item g-item-main"><img class="g-main" fetchpriority="high" decoding="async" src="../../images/axis-main.jpg" alt="Axis Stool — Metal" draggable="false"></div>
+      <div class="g-item g-item-fill"><img class="g-sub" src="../../images/axis-sub.jpg" alt="Axis Stool — Metal" loading="eager" fetchpriority="low" decoding="async" draggable="false"></div>
+    </div>
+    <div class="g-controls">
+      <button class="g-prev" type="button" aria-label="Previous image">&larr;</button>
+      <span class="g-dots"></span>
+      <button class="g-next" type="button" aria-label="Next image">&rarr;</button>
+    </div>
   </div>
   <div class="work-cols">
     <div class="work-text">
@@ -62,6 +69,6 @@
 </main>
 <div class="lightbox" hidden><img alt=""></div>
 <footer><p>© <span class="year">2026</span> Ryoma Chikami</p></footer>
-<script src="../../script.js?v=32"></script>
+<script src="../../script.js?v=33"></script>
 </body>
 </html>

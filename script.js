@@ -263,3 +263,66 @@
   run();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);
 })();
+
+// Work detail gallery carousel: swipe (touch), drag + arrows + keyboard (PC).
+(function(){
+  var gallery=document.querySelector(".work .gallery");
+  if(!gallery)return;
+  var track=gallery.querySelector(".g-track");
+  var items=Array.prototype.slice.call(track.querySelectorAll(".g-item"));
+  if(items.length<2)return;
+  var prev=gallery.querySelector(".g-prev"), next=gallery.querySelector(".g-next");
+  var dotsBox=gallery.querySelector(".g-dots");
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var dots=items.map(function(_,i){
+    var b=document.createElement("button");
+    b.type="button"; b.setAttribute("aria-label","Image "+(i+1));
+    b.addEventListener("click",function(){ go(i); });
+    dotsBox.appendChild(b); return b;
+  });
+  function step(){ return items[0].offsetWidth+8; }
+  function index(){ return Math.max(0,Math.min(items.length-1,Math.round(track.scrollLeft/step()))); }
+  function go(i){
+    i=Math.max(0,Math.min(items.length-1,i));
+    track.scrollTo({left:i*step(),behavior:reduced?"auto":"smooth"});
+  }
+  function sync(){
+    var i=index();
+    dots.forEach(function(d,j){ d.classList.toggle("active",j===i); });
+    prev.disabled=i===0; next.disabled=i===items.length-1;
+  }
+  prev.addEventListener("click",function(){ go(index()-1); });
+  next.addEventListener("click",function(){ go(index()+1); });
+  gallery.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"){ e.preventDefault(); go(index()+1); }
+    else if(e.key==="ArrowLeft"){ e.preventDefault(); go(index()-1); }
+  });
+  var ticking=false;
+  track.addEventListener("scroll",function(){
+    if(ticking)return; ticking=true;
+    requestAnimationFrame(function(){ ticking=false; sync(); });
+  },{passive:true});
+  window.addEventListener("resize",sync);
+  // Pointer drag for mouse; touch keeps native swipe scrolling.
+  var dragging=false,startX=0,startScroll=0,moved=0;
+  track.addEventListener("pointerdown",function(e){
+    if(e.pointerType!=="mouse")return;
+    dragging=true; moved=0; startX=e.clientX; startScroll=track.scrollLeft;
+    track.classList.add("dragging");
+  });
+  window.addEventListener("pointermove",function(e){
+    if(!dragging)return;
+    moved=e.clientX-startX;
+    track.scrollLeft=startScroll-moved;
+  });
+  window.addEventListener("pointerup",function(){
+    if(!dragging)return;
+    dragging=false; track.classList.remove("dragging");
+    go(index()); /* settle onto the nearest slide */
+  });
+  // A drag must not trigger the lightbox click.
+  track.addEventListener("click",function(e){
+    if(Math.abs(moved)>6){ e.stopPropagation(); e.preventDefault(); moved=0; }
+  },true);
+  sync();
+})();

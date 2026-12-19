@@ -553,3 +553,33 @@ main.work{animation:none}
 }
 
 /* v145: restore the rule above Prev/Next Work navigation (reverts v144). */
+
+/* v147: work detail gallery as horizontal slide carousel.
+   Slide keeps the unified main-image size (--main-img-w / ratio);
+   the next image peeks in from the right. Swipe on touch,
+   drag / arrows / keyboard on PC. Indicators are thin lines. */
+.gallery{display:block}
+.gallery:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.g-track{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}
+.g-track::-webkit-scrollbar{display:none}
+.g-track.dragging{cursor:grabbing;scroll-snap-type:none}
+.g-track .g-item{flex:0 0 var(--main-img-w);aspect-ratio:var(--main-img-ratio);scroll-snap-align:start;position:relative;overflow:hidden;background:#f4f4f4}
+.g-track .g-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;user-select:none;-webkit-user-drag:none}
+.g-controls{display:flex;align-items:center;gap:20px;margin-top:14px}
+.g-controls button{background:none;border:none;padding:6px 0;font:inherit;font-size:15px;color:var(--muted);cursor:pointer;border-bottom:1px solid transparent;transition:color .25s ease,border-color .25s ease}
+.g-controls button:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.g-controls button:disabled{opacity:.3;cursor:default;border-bottom-color:transparent}
+.g-dots{display:flex;gap:8px}
+.g-dots button{width:28px;height:12px;padding:0;border-bottom:none;position:relative}
+.g-dots button::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line);transition:background .25s ease}
+.g-dots button.active::after{background:var(--ink)}
+.g-dots button:hover{border-bottom:none}
+@media (min-width:761px){
+.g-controls{padding-left:var(--pad-x)}
+}
+@media (max-width:760px){
+.g-track .g-item{flex-basis:92%}
+}
+@media (prefers-reduced-motion:reduce){
+.g-controls button,.g-dots button::after{transition:none}
+}
