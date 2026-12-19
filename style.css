@@ -978,3 +978,17 @@ html:lang(it){--text-offset:min(var(--nav-equal-gap),max(0px,calc(32% - 351px + 
 .work .work-cols{padding-left:min(var(--nav-equal-gap),max(0px,calc(32vw - 330px + 4.3*var(--nav-font))))}
 html:lang(it) .work .work-cols{padding-left:min(var(--nav-equal-gap),max(0px,calc(32vw - 351px + 4.3*var(--nav-font))))}
 }
+
+/* v180: Works list card text (title / material / tag) left
+   edge aligns with header CONTACT left edge (owner request
+   2026-12-19 evening). Detail text stays at WORKS left edge
+   (v179). CONTACT left = 68% line + 3 equal gaps + WORKS
+   box (3.9em) + ABOUT box (3.6em); IT boxes are wider
+   (4.3em + 4.9em). At narrow capped widths where HOME
+   cannot reach 68%, the offset eases so card text does
+   not run past the right padding. */
+@media (min-width:761px){
+:root{--card-offset:min(calc(3*var(--nav-equal-gap) + 7.5*var(--nav-font)),calc(32% - 64px))}
+html:lang(it){--card-offset:min(calc(3*var(--nav-equal-gap) + 9.2*var(--nav-font)),calc(32% - 64px))}
+.works-main:not(.is-tile) .card-body{left:calc(68% + var(--card-offset))}
+}
