@@ -907,3 +907,37 @@ html:lang(it) .site-header nav{width:calc(20.85*clamp(11px,1.1vw,13px) + 24px)}
 .works-main:not(.is-tile) .card-body{left:calc(68vw - 10.2px + max(0px,min(24px,calc(68vw - 62.2px - var(--header-col) - 3.3*clamp(11px,1.1vw,13px)))))}
 .work .work-cols .prevnext{left:calc(68vw - 10.2px + max(0px,min(24px,calc(68vw - 62.2px - var(--header-col) - 3.3*clamp(11px,1.1vw,13px)))))}
 }
+
+/* v178: HOME glyph right edge = image frame right edge,
+   scrollbar-proof (owner: not aligned on his PC). v177c used
+   68vw - 10.2px, assuming a classic 15px scrollbar inside
+   100vw; with overlay scrollbars (or vw excluding the
+   scrollbar) HOME sat ~10px left of the frame, and the
+   glyph sat a further ~2-3px left inside its 3.3em box.
+   Now --header-col is a percentage of the header content
+   box (= body width - 80px padding), so HOME box right =
+   68% of body width = frame right edge in every scrollbar
+   mode: 40 + (68% + 2.4px - 3.3em) + 12 + 3.3em = 68%W.
+   HOME text is right-aligned in its box (justify-content:
+   flex-end) so the glyph right edge, not just the box,
+   lands on the frame line in any font. Card title and
+   Prev/Next left edges are plain 68% of their containing
+   blocks (card / initial containing block = body width).
+   Narrow caps keep their px meaning: 100% - 310px of the
+   content box = W - 390px (IT: W - 411px). */
+@media (min-width:761px){
+.site-header nav a:nth-child(1){justify-content:flex-end}
+}
+@media (min-width:1201px){
+:root{--header-col:calc(68% + 2.4px - 3.3*clamp(13px,.85vw,16px))}
+.works-main:not(.is-tile) .card-body{left:68%}
+.work .work-cols .prevnext{left:68%}
+.work .work-cols{padding-left:0}
+}
+@media (min-width:761px) and (max-width:1200px){
+:root{--header-col:min(calc(68% + 2.4px - 3.3*clamp(11px,1.1vw,13px)),calc(100% - 310px))}
+html:lang(it){--header-col:min(calc(68% + 2.4px - 3.3*clamp(11px,1.1vw,13px)),calc(100% - 331px))}
+.work .work-cols{padding-left:0}
+.works-main:not(.is-tile) .card-body{left:68%}
+.work .work-cols .prevnext{left:68%}
+}
