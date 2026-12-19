@@ -835,3 +835,23 @@ main.work{padding-top:calc(107px + 1.25vw)}
 main.work{padding-top:123px}
 .work .work-cols{padding-top:123px}
 }
+
+/* v176: detail title glyph top aligns with image top (owner:
+   not aligned on PC). v175 double-counted the offset: main
+   padding-top + work-cols padding-top put the title 123px
+   below the image. Now main carries the offset, the sticky
+   column sticks at the same offset (JS reads it), and the
+   h1 is pulled up so the glyph cap top, not the line box,
+   sits on the image-top line (Marcellus cap sits ~4px
+   below the box top at 24px/1.15; -3px is the Optima/
+   Marcellus compromise). Works card titles use the same
+   glyph criterion: line-height unified 1.35, margin -6px
+   (glyph ~0px from image top in Marcellus). */
+@media (min-width:761px){
+.work .work-cols{padding-top:0;top:calc(107px + 1.25vw)}
+.work .work-text h1{margin-top:-3px}
+.works-main:not(.is-tile) .card-title{line-height:1.35;margin-top:-6px}
+}
+@media (min-width:1201px){
+.work .work-cols{top:123px}
+}

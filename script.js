@@ -355,7 +355,7 @@
   var mq=window.matchMedia("(min-width:761px)");
   function run(){
     if(!mq.matches){col.style.top="";return;}
-    col.style.top=Math.min(0,window.innerHeight-col.offsetHeight)+"px";
+    var main=document.querySelector("main.work");var off=main?parseFloat(getComputedStyle(main).paddingTop)||0:0;col.style.top=Math.min(off,window.innerHeight-col.offsetHeight)+"px";
   }
   window.addEventListener("resize",run);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);
