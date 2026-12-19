@@ -941,3 +941,40 @@ html:lang(it){--header-col:min(calc(68% + 2.4px - 3.3*clamp(11px,1.1vw,13px)),ca
 .works-main:not(.is-tile) .card-body{left:68%}
 .work .work-cols .prevnext{left:68%}
 }
+
+/* v179: detail text / Works card title / Prev-Next left edge
+   aligns with header WORKS left edge (owner request
+   2026-12-19 evening). Root cause: the equal nav gap was an
+   emergent result of space-between over a fixed nav width
+   with a natural-width CONTACT box, so WORKS left could not
+   be expressed in CSS. Now all four nav boxes are fixed em
+   widths and the equal gap is an explicit variable:
+   WORKS left = 68% line + --nav-equal-gap, and the text
+   column offset is that same gap. Gap sized to match the
+   previous emergent gap (nav-gap + 1 nav-font unit), so
+   CONTACT stays within a few px of its v178 position.
+   Narrow capped widths (HOME cannot reach 68%, WORKS falls
+   inside the image): text offset eases to 0 at the 68%
+   line instead of overlapping the image. */
+@media (min-width:761px){
+.site-header nav a:nth-child(4){width:5.4em}
+html:lang(it) .site-header nav a:nth-child(4){width:5.6em}
+.site-header nav{width:auto;justify-content:flex-start;gap:var(--nav-equal-gap)}
+.work .work-cols{padding-left:var(--text-offset)}
+.works-main:not(.is-tile) .card-body{left:calc(68% + var(--text-offset))}
+.work .work-cols .prevnext{left:calc(68% + var(--text-offset))}
+}
+@media (min-width:1201px){
+:root{--nav-font:clamp(13px,.85vw,16px);--nav-equal-gap:calc(var(--nav-gap) + var(--nav-font));--text-offset:var(--nav-equal-gap)}
+}
+@media (min-width:761px) and (max-width:1200px){
+:root{--nav-font:clamp(11px,1.1vw,13px);--nav-equal-gap:calc(8px + var(--nav-font));--text-offset:min(var(--nav-equal-gap),max(0px,calc(32% - 330px + 4.3*var(--nav-font))))}
+html:lang(it){--text-offset:min(var(--nav-equal-gap),max(0px,calc(32% - 351px + 4.3*var(--nav-font))))}
+}
+/* v179b: detail column padding % resolves against the grid
+   area (32% column), not body width, so the narrow-width
+   offset needs a vw-based form there. */
+@media (min-width:761px) and (max-width:1200px){
+.work .work-cols{padding-left:min(var(--nav-equal-gap),max(0px,calc(32vw - 330px + 4.3*var(--nav-font))))}
+html:lang(it) .work .work-cols{padding-left:min(var(--nav-equal-gap),max(0px,calc(32vw - 351px + 4.3*var(--nav-font))))}
+}
