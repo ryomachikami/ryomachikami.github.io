@@ -2,7 +2,7 @@
 /* Ryoma Chikami portfolio — consolidated stylesheet (v123)
    Duplicate selectors/media blocks merged; cascade order preserved.
    Header: CSS Grid, identical on all pages; Works filters = row 2. */
-:root{--main-img-w:68%;--main-img-ratio:5/4;--ink:#1a1a1a;--muted:#767676;--line:#e4e4e4;--bg:#ffffff;--font:"Optima","Optima Nova","Marcellus","Zen Old Mincho",serif;--font-display:"Optima","Optima Nova","Marcellus","Zen Old Mincho",serif}
+:root{--main-img-w:68%;--main-img-ratio:5/4;--ink:#333333;--muted:#767676;--line:#e4e4e4;--bg:#ffffff;--font:"Optima","Optima Nova","Marcellus","Zen Old Mincho",serif;--font-display:"Optima","Optima Nova","Marcellus","Zen Old Mincho",serif}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
@@ -573,8 +573,8 @@ main.work{animation:none}
 .g-track .g-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;user-select:none;-webkit-user-drag:none}
 .g-dots{position:absolute;left:50%;transform:translateX(-50%);bottom:0;z-index:2;display:flex;gap:4px}
 .g-dots button{width:28px;height:16px;padding:0;background:none;border:none;cursor:pointer;position:relative}
-.g-dots button::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(26,26,26,.25);transition:background .25s ease}
-.g-dots button.active::after{background:rgba(26,26,26,.75)}
+.g-dots button::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(51,51,51,.25);transition:background .25s ease}
+.g-dots button.active::after{background:rgba(51,51,51,.75)}
 @media (min-width:761px){
 main.work{display:flex;flex-direction:column;gap:8px}
 .work .gallery,.work .g-track{display:contents}
@@ -636,3 +636,5 @@ main.work{display:flex;flex-direction:column;gap:8px}
 .work .g-track .g-item{order:0;flex:0 0 100%;width:auto;aspect-ratio:16/10;align-self:auto;margin:0}
 .work .g-item-main img{object-position:var(--main-pos,center)}
 }
+
+/* v157: ink #1a1a1a -> #333333 (dark grey); muted #767676 kept; header inversion unchanged. */
