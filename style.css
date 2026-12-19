@@ -673,10 +673,13 @@ main.work{display:flex;flex-direction:column;gap:8px}
    starting at 68% would overflow (nav ~330px vs 207px available
    at 761px). */
 
-/* v164: PC detail slider larger (owner request 2026-12-19 evening):
-   full-bleed frame aspect 16:10 -> 5:4 (taller). Indicator,
-   drag/keyboard/tap and lightbox unchanged; mobile unchanged. */
+/* v165: correction (owner, 2026-12-19 evening): PC detail slider
+   aspect back to 16:10 (v164 5:4 reverted). Indicator only:
+   line centre 8px -> 16px from bottom edge, line longer
+   (28px -> 36px) and thicker (1px -> 2px). Mobile unchanged. */
 @media (min-width:761px){
-.work .g-track .g-item{aspect-ratio:5/4}
-.work .g-dots{bottom:8px} /* line centre 8px -> 16px from bottom edge */
+.work .g-track .g-item{aspect-ratio:16/10}
+.work .g-dots{bottom:8px}
+.work .g-dots button{width:36px}
+.work .g-dots button::after{height:2px;transform:translateY(-50%)}
 }
