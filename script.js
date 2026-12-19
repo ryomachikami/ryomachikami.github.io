@@ -320,6 +320,27 @@
   track.addEventListener("click",function(e){
     if(Math.abs(moved)>6){ e.stopPropagation(); e.preventDefault(); moved=0; }
   },true);
+  // PC click zones (owner request 2026-12-19): left 1/8 = previous,
+  // right 1/8 = next, centre 6/8 = lightbox (img click, unchanged).
+  // Ends stop (go() clamps), matching keyboard/drag behaviour.
+  var mqPC=window.matchMedia("(min-width:761px)");
+  function zone(e){
+    var r=gallery.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width;
+    return x<1/8?"left":(x>7/8?"right":"center");
+  }
+  track.addEventListener("click",function(e){
+    if(!mqPC.matches)return;
+    var z=zone(e);
+    if(z==="center")return; /* lightbox */
+    e.stopPropagation(); e.preventDefault();
+    go(index()+(z==="right"?1:-1));
+  },true);
+  gallery.addEventListener("mousemove",function(e){
+    if(!mqPC.matches)return;
+    gallery.dataset.zone=zone(e);
+  });
+  gallery.addEventListener("mouseleave",function(){ delete gallery.dataset.zone; });
   sync();
 })();
 

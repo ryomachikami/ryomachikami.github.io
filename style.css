@@ -683,3 +683,12 @@ main.work{display:flex;flex-direction:column;gap:8px}
 .work .g-dots button{width:36px}
 .work .g-dots button::after{height:2px;transform:translateY(-50%)}
 }
+
+/* v166: PC detail slider click zones (owner request 2026-12-19):
+   left 1/8 prev / right 1/8 next / centre lightbox. Cursor only,
+   no arrow UI. Mobile unchanged. */
+@media (min-width:761px){
+.work .gallery[data-zone="left"] .g-track,.work .gallery[data-zone="left"] img{cursor:w-resize}
+.work .gallery[data-zone="right"] .g-track,.work .gallery[data-zone="right"] img{cursor:e-resize}
+.work .gallery[data-zone="center"] .g-track,.work .gallery[data-zone="center"] img{cursor:zoom-in}
+}
