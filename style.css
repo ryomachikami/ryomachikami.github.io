@@ -783,3 +783,13 @@ main.work{display:grid;grid-template-columns:68% 32%;align-items:start;gap:0;pad
 @media (min-width:1201px){
 .work .work-cols{padding-left:max(40px,calc(52px + var(--header-col) + 3.3*clamp(13px,.85vw,16px) - 68vw + 10.2px))}
 }
+
+/* v171: PC detail Previous/Next moved into the right column
+   below the spec (owner request 2026-12-19 evening), with a
+   large 120px gap from the spec. Inside the sticky column, so
+   it stays reachable via the JS bottom-stick adjustment.
+   Mobile: prevnext now follows the spec in flow (same order
+   as before visually). */
+@media (min-width:761px){
+.work .work-cols .prevnext{margin:120px 0 0;padding:20px 0 0}
+}
