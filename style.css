@@ -1005,3 +1005,23 @@ html:lang(it){--card-offset:min(calc(3*var(--nav-equal-gap) + 9.2*var(--nav-font
 @media (min-width:761px){
 .work .work-cols .prevnext{border-top-color:#e4e4e4}
 }
+
+/* v182: PC detail spec block anchored above the Prev/Next rule
+   (owner request 2026-12-19 evening, sketch A=A). The right
+   column becomes a flex column at least one viewport tall
+   (minus its sticky top offset), spec pushed to the bottom
+   with margin-top:auto (40px minimum gap kept under the body
+   text). Column bottom padding = Prev/Next block height
+   (bottom 30 + rule 1 + padding 20 + text 13px*1.7) + 20px,
+   so the spec block bottom sits 20px above the rule — the
+   same 20px as rule-to-Previous/Next text (A=A). Taller
+   content grows the column and the existing JS bottom-stick
+   keeps the spec tail in the same place. Mobile unchanged. */
+@media (min-width:761px){
+.work .work-cols{display:flex;flex-direction:column;min-height:calc(100dvh - (107px + 1.25vw));padding-bottom:calc(30px + 1px + 20px + 22.1px + 20px)}
+.work .work-text{margin-bottom:40px}
+.work .work-cols .spec{margin-top:auto}
+}
+@media (min-width:1201px){
+.work .work-cols{min-height:calc(100dvh - 123px)}
+}
