@@ -647,3 +647,37 @@ main.work{display:flex;flex-direction:column;gap:8px}
 .work .concept,.work .desc,.about-text,.contact p{font-size:14px}
 :lang(ja) .work .concept,:lang(ja) .work .desc,:lang(ja) .about-text,:lang(ja) .contact p{font-size:13px}
 }
+
+/* v159 TRIAL (owner request 2026-12-19 evening): PC detail two
+   columns. Left 68% column (full-bleed left edge, Works List unity)
+   stacks ALL gallery images vertically (landscape full column 5:4;
+   portrait 42/68 of column, 3:4, left aligned; 8px gap). Right
+   column: title -> lead -> caption -> spec, position:sticky
+   (script.js sets --sticky-top so a column taller than the
+   viewport sticks by its bottom edge). PrevNext below the images
+   in the left column. No slider/indicator on PC; lightbox kept.
+   Mobile unchanged (v155 full-bleed slider).
+   Restore point: hidden_files/backup-v158/ (css v158/script v36). */
+@media (min-width:761px){
+main.work{display:grid;grid-template-columns:calc((100% + 2*var(--pad-x))*.68 - var(--pad-x)) minmax(0,1fr);column-gap:40px;align-items:start}
+.work .gallery{grid-column:1;grid-row:1;display:block;position:relative;margin-left:calc(-1*var(--pad-x));width:calc(100% + var(--pad-x))}
+.work .g-track{display:flex;flex-direction:column;gap:8px;overflow:visible;cursor:default}
+.work .g-track .g-item{order:0;flex:none;width:100%;aspect-ratio:5/4;align-self:flex-start;margin:0}
+.work .g-track .g-item.g-portrait{width:61.76%;aspect-ratio:3/4}
+.work .g-item-main img{object-position:var(--main-pos,center)}
+.work .g-dots{display:none}
+.work .work-cols{grid-column:2;grid-row:1;display:block;position:sticky;top:var(--sticky-top,128px);margin:0;min-width:0}
+.work .work-text h1{padding-left:0;margin-top:0}
+.work .work-text .concept{padding-left:0}
+.work .work-cols .desc{padding-left:0;margin-top:18px;max-width:none}
+.work .work-cols .spec{margin:28px 0 0;width:100%;max-width:none;table-layout:fixed}
+.work .spec td{overflow-wrap:break-word}
+.work .spec th{width:104px;padding-right:12px;white-space:normal}
+.work .spec td{padding-left:12px;white-space:normal}
+.work .prevnext{grid-column:1;grid-row:2;margin-top:40px;margin-left:calc(-1*var(--pad-x));width:calc(100% + var(--pad-x))}
+}
+@media (min-width:761px) and (max-width:1200px){
+main.work{column-gap:24px}
+.work .spec th{width:68px}
+.work .work-cols .spec{font-size:13px}
+}
