@@ -554,32 +554,39 @@ main.work{animation:none}
 
 /* v145: restore the rule above Prev/Next Work navigation (reverts v144). */
 
-/* v151: indicator lowered to the image edge and fixed in ink tones
-   (no blend inversion). Hit area flush with the bottom, so the
-   visible line sits 8px above the edge — the 8px image gap module.
-   v149: indicator centered horizontally over the image.
-   v148: work detail gallery slide, pre-carousel composition restored.
-   Each slide is the old pair: main frame (--main-img-w / ratio, left
-   edge) beside the sub frame (remaining width, same height, 8px gap);
-   the pair slides as one frame, nothing peeks in. Indicator thin
-   lines overlay the main image (difference blend for legibility);
-   no arrow buttons. Mobile: single full-width frame, no peek. */
+/* v152: detail gallery split by device.
+   Mobile (<=760px): horizontal slider kept, one full-width frame
+   (4:3), thin-line indicator overlaid bottom-center, line gap
+   tightened 8px -> 4px, fixed ink tones, no arrows.
+   PC (>=761px): slider removed; images stack large and alternate
+   edges (asymmetric grid). First image keeps the Works List unity
+   (68% of full-bleed width, 5:4, left edge, parallax); title/spec
+   block follows it; later landscape images 68% / 5:4, portrait
+   images 42% / 3:4, sides alternating, 8px vertical gap module.
+   Indicator hidden on PC. */
 .gallery{display:block;position:relative}
 .gallery:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 .g-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}
 .g-track::-webkit-scrollbar{display:none}
 .g-track.dragging{cursor:grabbing;scroll-snap-type:none}
-.g-slide{flex:0 0 100%;display:grid;grid-template-columns:var(--main-img-w) 1fr;gap:8px;scroll-snap-align:start}
-.g-slide .g-item{position:relative;overflow:hidden;background:#f4f4f4}
-.g-slide .g-item-main{aspect-ratio:var(--main-img-ratio)}
-.g-slide .g-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;user-select:none;-webkit-user-drag:none}
-.g-dots{position:absolute;left:50%;transform:translateX(-50%);bottom:0;z-index:2;display:flex;gap:8px}
+.g-track .g-item{flex:0 0 100%;position:relative;overflow:hidden;background:#f4f4f4;aspect-ratio:var(--main-img-ratio);scroll-snap-align:start}
+.g-track .g-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;user-select:none;-webkit-user-drag:none}
+.g-dots{position:absolute;left:50%;transform:translateX(-50%);bottom:0;z-index:2;display:flex;gap:4px}
 .g-dots button{width:28px;height:16px;padding:0;background:none;border:none;cursor:pointer;position:relative}
 .g-dots button::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(26,26,26,.25);transition:background .25s ease}
 .g-dots button.active::after{background:rgba(26,26,26,.75)}
-@media (max-width:760px){
-.g-slide{grid-template-columns:1fr}
-.g-slide .g-item-fill{display:none}
+@media (min-width:761px){
+main.work{display:flex;flex-direction:column;gap:8px}
+.work .gallery,.work .g-track{display:contents}
+.work .g-dots{display:none}
+.work .g-item{order:var(--ord);position:relative;overflow:hidden;background:#f4f4f4;flex:none}
+.work .g-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.work .g-item-main,.work .g-item-more.g-landscape{width:calc((100% + 2*var(--pad-x))*.68)  /* = --main-img-w of full-bleed width */;aspect-ratio:var(--main-img-ratio)}
+.work .g-item-more.g-portrait{width:calc((100% + 2*var(--pad-x))*.42);aspect-ratio:3/4}
+.work .g-item:nth-child(odd){align-self:flex-start;margin-left:calc(-1*var(--pad-x))}
+.work .g-item:nth-child(even){align-self:flex-end;margin-right:calc(-1*var(--pad-x))}
+.work .work-cols{order:2;margin-top:20px;margin-bottom:32px}
+.work .prevnext{order:99;margin-top:40px}
 }
 @media (prefers-reduced-motion:reduce){
 .g-dots button::after{transition:none}
