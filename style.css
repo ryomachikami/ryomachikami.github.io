@@ -703,3 +703,7 @@ html:lang(it){--card-offset:min(calc(3*var(--nav-equal-gap) + 9.2*var(--nav-font
 .g-dots{bottom:4px}
 .g-dots button{height:24px}
 }
+
+/* v186: About profile photo above the name (owner request
+   2026-12-19 evening). Natural ratio, left aligned with text. */
+.about-photo{display:block;width:min(280px,62vw);height:auto;margin:0 0 30px}
