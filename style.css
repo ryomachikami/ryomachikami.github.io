@@ -554,7 +554,10 @@ main.work{animation:none}
 
 /* v145: restore the rule above Prev/Next Work navigation (reverts v144). */
 
-/* v149: indicator centered horizontally over the image.
+/* v150: indicator bottom offset = --pad-x, each device's page side
+   margin (PC 40px / mobile 20px, same inset as the work title).
+   The visible line sits 8px higher (half the 16px hit area).
+   v149: indicator centered horizontally over the image.
    v148: work detail gallery slide, pre-carousel composition restored.
    Each slide is the old pair: main frame (--main-img-w / ratio, left
    edge) beside the sub frame (remaining width, same height, 8px gap);
@@ -570,14 +573,13 @@ main.work{animation:none}
 .g-slide .g-item{position:relative;overflow:hidden;background:#f4f4f4}
 .g-slide .g-item-main{aspect-ratio:var(--main-img-ratio)}
 .g-slide .g-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;user-select:none;-webkit-user-drag:none}
-.g-dots{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;z-index:2;display:flex;gap:8px;mix-blend-mode:difference}
+.g-dots{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--pad-x);z-index:2;display:flex;gap:8px;mix-blend-mode:difference}
 .g-dots button{width:28px;height:16px;padding:0;background:none;border:none;cursor:pointer;position:relative}
 .g-dots button::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.45);transition:background .25s ease}
 .g-dots button.active::after{background:#fff}
 @media (max-width:760px){
 .g-slide{grid-template-columns:1fr}
 .g-slide .g-item-fill{display:none}
-.g-dots{bottom:10px}
 }
 @media (prefers-reduced-motion:reduce){
 .g-dots button::after{transition:none}
