@@ -613,3 +613,12 @@ main.work{display:flex;flex-direction:column;gap:8px}
 .works-main:not(.is-tile) .card{margin-bottom:2px}
 .works-main:not(.is-tile) .card:last-child{margin-bottom:0}
 }
+
+/* v155: mobile detail gallery full-bleed width. Slider extends to
+   screen edges (removes 20px side padding effect); frame height
+   kept as before ((100vw - 40px) * 3/4), so only the width grows.
+   Indicator, swipe, title/body padding unchanged. */
+@media (max-width:760px){
+.work .gallery{margin-left:calc(-1*var(--pad-x));width:calc(100% + 2*var(--pad-x))}
+.g-track .g-item{aspect-ratio:auto;height:calc((100vw - 2*var(--pad-x))*3/4)}
+}
