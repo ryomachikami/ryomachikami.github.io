@@ -264,7 +264,7 @@
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);
 })();
 
-// Work detail gallery: mobile slider only (swipe + indicator). PC stacks images; no slider.
+// Work detail gallery: horizontal slider on PC and mobile (drag/swipe + indicator).
 (function(){
   var gallery=document.querySelector(".work .gallery");
   if(!gallery)return;
@@ -289,9 +289,7 @@
     var i=index();
     dots.forEach(function(d,j){ d.classList.toggle("active",j===i); });
   }
-  function isMobile(){ return window.matchMedia("(max-width: 760px)").matches; }
   gallery.addEventListener("keydown",function(e){
-    if(!isMobile())return;
     if(e.key==="ArrowRight"){ e.preventDefault(); go(index()+1); }
     else if(e.key==="ArrowLeft"){ e.preventDefault(); go(index()-1); }
   });
@@ -304,7 +302,7 @@
   // Pointer drag for mouse; touch keeps native swipe scrolling.
   var dragging=false,startX=0,startScroll=0,moved=0;
   track.addEventListener("pointerdown",function(e){
-    if(!isMobile()||e.pointerType!=="mouse")return;
+    if(e.pointerType!=="mouse")return;
     dragging=true; moved=0; startX=e.clientX; startScroll=track.scrollLeft;
     track.classList.add("dragging");
   });

@@ -622,3 +622,17 @@ main.work{display:flex;flex-direction:column;gap:8px}
 .work .gallery{margin-left:calc(-1*var(--pad-x));width:calc(100% + 2*var(--pad-x))}
 .g-track .g-item{aspect-ratio:auto;height:calc((100vw - 2*var(--pad-x))*3/4)}
 }
+
+/* v156: PC detail gallery back to horizontal slider (owner request
+   2026-12-19 evening, reverting v152/v153 stack). Top full-bleed
+   16:10 frame slides through all gallery images; no arrows, no
+   next-image peek; thin-line indicator bottom-center, fixed ink
+   tones (same as mobile). Title/spec/PrevNext unchanged below.
+   Mobile unchanged (v155 full-bleed slider). */
+@media (min-width:761px){
+.work .gallery{display:block;position:relative;margin-left:calc(-1*var(--pad-x));width:calc(100% + 2*var(--pad-x))}
+.work .g-track{display:flex}
+.work .g-dots{display:flex}
+.work .g-track .g-item{order:0;flex:0 0 100%;width:auto;aspect-ratio:16/10;align-self:auto;margin:0}
+.work .g-item-main img{object-position:var(--main-pos,center)}
+}
