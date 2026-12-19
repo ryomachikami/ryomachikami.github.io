@@ -264,10 +264,12 @@
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);
 })();
 
-// Work detail gallery: horizontal slider on PC and mobile (drag/swipe + indicator).
+// Work detail gallery: horizontal slider on mobile only (drag/swipe + indicator).
+// PC (>=761px): vertical stack, no slider (v169); lightbox click kept.
 (function(){
   var gallery=document.querySelector(".work .gallery");
   if(!gallery)return;
+  if(window.matchMedia("(min-width:761px)").matches)return;
   var track=gallery.querySelector(".g-track");
   var items=Array.prototype.slice.call(track.querySelectorAll(".g-item"));
   if(items.length<2)return;
@@ -344,3 +346,18 @@
   sync();
 })();
 
+
+// PC detail right column sticky (v169): if taller than the viewport,
+// stick at its bottom end so the spec tail stays reachable.
+(function(){
+  var col=document.querySelector(".work .work-cols");
+  if(!col)return;
+  var mq=window.matchMedia("(min-width:761px)");
+  function run(){
+    if(!mq.matches){col.style.top="";return;}
+    col.style.top=Math.min(0,window.innerHeight-col.offsetHeight)+"px";
+  }
+  window.addEventListener("resize",run);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);
+  run();
+})();
