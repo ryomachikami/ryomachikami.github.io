@@ -591,3 +591,11 @@ main.work{display:flex;flex-direction:column;gap:8px}
 @media (prefers-reduced-motion:reduce){
 .g-dots button::after{transition:none}
 }
+
+/* v153: PC detail first image full-width 16:10 (chosen over 68% 5:4
+   and full-width 5:4). Later images and mobile slider unchanged;
+   Works List unchanged. Per-work crop via --main-pos (build_site.py). */
+@media (min-width:761px){
+.work .g-item-main{width:calc(100% + 2*var(--pad-x));aspect-ratio:16/10;align-self:flex-start;margin-left:calc(-1*var(--pad-x));margin-right:0}
+.work .g-item-main img{object-position:var(--main-pos,center)}
+}
