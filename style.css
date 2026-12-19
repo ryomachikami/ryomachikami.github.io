@@ -707,3 +707,12 @@ html:lang(it){--card-offset:min(calc(3*var(--nav-equal-gap) + 9.2*var(--nav-font
 /* v186: About profile photo above the name (owner request
    2026-12-19 evening). Natural ratio, left aligned with text. */
 .about-photo{display:block;width:min(280px,62vw);height:auto;margin:0 0 30px}
+
+/* v187: About photo right edge aligns with the name line length
+   (owner request 2026-12-19 evening). The head block is a
+   min-content grid column sized by the nowrap name; the photo
+   fills that column width, so its right edge lands exactly on
+   the name's right edge in any font. */
+.about-head{display:grid;grid-template-columns:min-content}
+.about-head .about-name{white-space:nowrap}
+.about-photo{width:100%;min-width:0}
