@@ -1,7 +1,9 @@
-/* style.css v139 */
-/* Ryoma Chikami portfolio — consolidated stylesheet (v123)
-   Duplicate selectors/media blocks merged; cascade order preserved.
-   Header: CSS Grid, identical on all pages; Works filters = row 2. */
+/* style.css v185 — consolidated 2026-12-19 from v184 (instruction sheet 3-1).
+   Dead/overridden declarations removed in place; cascade order preserved,
+   so rendering is unchanged (verified by before/after screenshot diff).
+   Version history lives in Git. Header alignment math is unchanged:
+   HOME right edge = 68% image line, detail text left = WORKS left,
+   Works card text left = CONTACT left (see --nav-equal-gap/--card-offset). */
 :root{--main-img-w:68%;--main-img-ratio:5/4;--ink:#333333;--muted:#767676;--line:#e4e4e4;--bg:#ffffff;--font:"Optima","Optima Nova","Marcellus","Zen Old Mincho",serif;--font-display:"Optima","Optima Nova","Marcellus","Zen Old Mincho",serif}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -46,7 +48,7 @@ footer{padding:26px var(--pad-x);font-size:12px;color:var(--muted);letter-spacin
 .work{max-width:1180px}
 .work h1{font-weight:500;letter-spacing:.05em}
 .work .concept{color:var(--muted);margin:8px 0 26px;font-size:15px}
-.gallery{display:grid;grid-template-columns:1fr}
+.gallery{grid-template-columns:1fr}
 .gallery img{width:100%;height:auto;cursor:zoom-in;background:#f4f4f4}
 .g-item-main{aspect-ratio:var(--main-img-ratio);overflow:hidden;background:#f4f4f4}
 .g-item-main img{width:100%;height:100%;object-fit:cover;object-position:center}
@@ -135,7 +137,6 @@ main.contact{margin-inline:auto}
 .work{max-width:1440px}
 .gallery{grid-template-columns:var(--main-img-w) 1fr;gap:var(--gap);margin-left:calc(-1*var(--pad-x));width:calc(100% + 2*var(--pad-x))}
 .g-item{position:relative}
-.g-item-fill img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .work-cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:28px}
 .work-cols .desc{margin:0;padding-left:var(--gap)}
 .work-cols .spec{max-width:none;margin-left:var(--gap);width:calc(100% - var(--gap))}
@@ -208,9 +209,6 @@ footer{padding-left:20px;padding-right:20px}
 .works-main .card-body{display:none}
 }
 footer{border-top:none}
-@media (max-width:760px){
-.works-main .grid{gap:8px}
-}
 .gallery{gap:8px}
 @media (min-width:901px){
 .site-header .logo{font-size:34px}
@@ -302,7 +300,6 @@ html:has(.works-main.is-tile){scroll-snap-type:none}
 .work h1{font-size:24px}
 }
 .works-main .card-cat{color:var(--muted)}
-.site-header .filters{flex:1 1 100%}
 .site-header .filters button{padding:6px 0 10px}
 @media (max-width:760px){
 .site-header .filters{gap:18px;flex-wrap:nowrap;overflow-x:auto}
@@ -321,7 +318,7 @@ html:has(.works-main.is-tile){scroll-snap-type:none}
 .works-main.is-tile .card-cat{margin-top:4px;grid-column:2;justify-self:end}
 .works-main.is-tile .grid{row-gap:8px}
 .works-main:not(.is-tile) .card-body{padding-top:0}
-.works-main:not(.is-tile) .card-title{display:block;margin-top:-5px}
+.works-main:not(.is-tile) .card-title{display:block}
 .works-main.is-tile .card-meta{align-self:baseline;line-height:1.2}
 .works-main.is-tile .card-cat{align-self:baseline;line-height:1.2}
 .site-header .filters{margin-top:6px}
@@ -329,18 +326,12 @@ html:has(.works-main.is-tile){scroll-snap-type:none}
 .works-main:not(.is-tile) .card-meta{margin-top:10px}
 .works-main:not(.is-tile) .card-cat{margin-top:10px}
 .site-header .filters{box-sizing:border-box;flex:0 0 100%}
-}
-@media (min-width:761px) and (max-width:1200px){
-.works-main .card{scroll-margin-top:172px}
-}
-@media (min-width:761px){
 .site-header{height:auto;padding-top:18px;padding-bottom:14px;align-items:baseline}
 .site-header:has(.filters){padding-bottom:0}
 .works-main.is-tile .card-body{display:none}
-.works-main.is-tile .grid{gap:8px;margin-top:20px}
+.works-main.is-tile .grid{margin-top:20px}
 }
 @media (min-width:761px) and (max-width:1200px){
-.site-header{padding:16px 32px 0}
 .site-header .view-toggle{right:32px}
 }
 .site-header nav a{position:relative}
@@ -377,7 +368,6 @@ html:has(.works-main.is-tile){scroll-snap-type:none}
 }
 @media (min-width:761px) and (max-width:1200px){
 .site-header .filters{padding-left:0}
-.site-header .view-toggle{margin-left:90px}
 }
 @media (min-width:1201px){
 .site-header .filters{flex-wrap:nowrap}
@@ -423,7 +413,7 @@ main{animation:none}
 @media (max-width:760px){
 .site-header .filters{animation:none}
 }
-.site-header{display:grid;align-items:baseline;padding:var(--header-top) var(--pad-x) 0;position:sticky;top:0;z-index:40;background:transparent;width:100%;height:auto;box-sizing:border-box;row-gap:16px;column-gap:24px;min-height:0}
+.site-header{display:grid;align-items:baseline;padding:var(--header-top) var(--pad-x) 0;position:sticky;top:0;z-index:40;width:100%;height:auto;box-sizing:border-box;row-gap:16px;column-gap:24px;min-height:0}
 .site-header .logo{grid-area:1/1;white-space:nowrap}
 .site-header nav{display:flex;white-space:nowrap;min-width:0}
 .site-header .lang-switch{display:flex;white-space:nowrap;justify-self:end}
@@ -432,24 +422,18 @@ main{animation:none}
 @media (min-width:1201px){
 .site-header{align-content:start;column-gap:12px;grid-template-rows:auto 19px;grid-template-columns:var(--header-col) minmax(max-content,1fr) auto}
 .site-header .logo{font-size:clamp(28px,1.8vw,34px)}
-.site-header nav{grid-area:1/2;gap:clamp(12px,1.8vw,44px)}
+.site-header nav{grid-area:1/2}
 .site-header nav a{font-size:clamp(13px,.85vw,16px)}
 .lang-switch a{font-size:clamp(13px,.85vw,16px)}
 .lang-switch{grid-area:1/3;gap:clamp(12px,1.2vw,24px)}
 .works-main{padding-top:0}
-.works-main:not(.is-tile) .card-body{padding-left:0;padding-right:var(--pad-x);margin-left:auto;width:clamp(240px,17vw,340px);box-sizing:border-box;flex:0 0 clamp(240px,17vw,340px)}
+.works-main:not(.is-tile) .card-body{padding-left:0;padding-right:var(--pad-x);margin-left:auto;box-sizing:border-box}
 .spec th{white-space:normal}
 .spec td{white-space:normal}
 .work .concept{white-space:normal}
 }
 @media (min-width:761px) and (max-width:1200px){
-.site-header{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto calc(13px*1.2 + 16px);min-height:0}
-.site-header .logo{font-size:28px}
-.lang-switch{grid-area:1/2;gap:18px}
-.lang-switch a{font-size:14px}
-.site-header nav a{font-size:14px}
-.site-header nav{margin:0;gap:28px;grid-area:2/1/3/-1}
-.site-header .filters{grid-area:3/1/4/-1}
+.site-header{min-height:0}
 .works-main:not(.is-tile) .card-body{padding-left:24px}
 .spec th{white-space:normal}
 .spec td{white-space:normal}
@@ -465,7 +449,7 @@ main{animation:none}
 .site-header nav{gap:20px;grid-area:2/1/3/-1;margin:0}
 .site-header .filters{display:none}
 .works-main.is-tile .card-body{display:none}
-.works-main.is-tile .grid{padding:0 20px;gap:8px}
+.works-main.is-tile .grid{padding:0 20px}
 .spec th{white-space:normal}
 .spec td{white-space:normal}
 .work .concept{white-space:normal}
@@ -475,10 +459,7 @@ main{animation:none}
 .prevnext{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (min-width:1201px){
 .site-header nav{margin-left:0;justify-self:start}
-}
-@media (min-width:1201px){
-:root{--nav-gap:clamp(8px,calc((100vw - 1201px)*0.085 + 8px),40px);--nav-offset:calc(10.8em + 3*var(--nav-gap));--header-col:calc(68vw - 52px)}
-.site-header nav{gap:var(--nav-gap)}
+:root{--nav-gap:clamp(8px,calc((100vw - 1201px)*0.085 + 8px),40px);--nav-offset:calc(10.8em + 3*var(--nav-gap))}
 .site-header nav a{flex:0 0 auto}
 .site-header nav a:nth-child(1){width:3.3em}
 .site-header nav a:nth-child(2){width:3.9em}
@@ -487,9 +468,8 @@ main{animation:none}
 html:lang(it){--nav-offset:calc(12.5em + 3*var(--nav-gap))}
 html:lang(it) .site-header nav a:nth-child(2){width:4.3em}
 html:lang(it) .site-header nav a:nth-child(3){width:4.9em}
-.works-main:not(.is-tile) .card-body{flex:none;width:auto;position:absolute;top:0;bottom:auto;left:calc(52px + var(--header-col) + var(--nav-offset));right:var(--pad-x);margin:0;padding:0;font-size:clamp(13px,.85vw,16px)}
+.works-main:not(.is-tile) .card-body{flex:none;width:auto;position:absolute;top:0;bottom:auto;right:var(--pad-x);margin:0;padding:0;font-size:clamp(13px,.85vw,16px)}
 }
-/* v132: mobile full-screen menu (consolidated) */
 .menu-toggle{display:none}
 @media (max-width:760px){
 .site-header{align-items:center;row-gap:0;padding-bottom:14px}
@@ -511,7 +491,6 @@ body.menu-locked{overflow:hidden}
 .menu-toggle span{transition:none}
 .site-header.menu-open nav,main{animation:none}
 }
-/* v135: work detail staggered fade-in (replaces whole-page fade on detail pages) */
 main.work{animation:none}
 @keyframes work-fade-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .work .gallery{animation:work-fade-in .6s ease both}
@@ -521,15 +500,7 @@ main.work{animation:none}
 @media (prefers-reduced-motion:reduce){
 .work .gallery,.work h1,.work .concept,.work .desc,.work .spec,.work .prevnext{animation:none}
 }
-/* v136-v137: EN/IT body text as a justified block (JA unchanged) */
 :lang(en) .work .desc,:lang(it) .work .desc,:lang(en) .about-text,:lang(it) .about-text,:lang(en) .contact-text,:lang(it) .contact-text{text-align:justify;text-justify:inter-word;hyphens:auto;letter-spacing:-0.01em;word-spacing:-0.02em}
-
-/* v146: colour-inversion sticky header (restores v139, replacing the
-   v140 frosted-glass trial). Transparent header with
-   mix-blend-mode:difference: white type inverts whatever scrolls
-   underneath, inactive items are mid grey so the hierarchy survives
-   inversion. Mobile menu open: blend off, normal ink/muted on the
-   white full-screen overlay. */
 .site-header{pointer-events:none;background:transparent;mix-blend-mode:difference;color:#fff}
 .site-header a,.site-header button{pointer-events:auto}
 .site-header nav a,.site-header .lang-switch a,.site-header .filters button{color:#8a8a8a}
@@ -542,28 +513,11 @@ main.work{animation:none}
 .site-header.menu-open nav a.active{color:var(--ink)}
 .site-header.menu-open .menu-toggle span{background:var(--ink)}
 .site-header.menu-open a:focus-visible,.site-header.menu-open button:focus-visible{outline-color:var(--ink)}
-
-/* v142: mobile About history hanging indent — wrapped lines align with the
-   exhibition/competition name head (after the year), one-line items unchanged.
-   Undated awards stay flush left. */
 @media (max-width:760px){
 .history li{padding-left:3.75em;text-indent:-3.75em}
 .history li.no-date{padding-left:0;text-indent:0}
 .history-date{display:inline-block;width:3.75em;text-indent:0;white-space:nowrap}
 }
-
-/* v145: restore the rule above Prev/Next Work navigation (reverts v144). */
-
-/* v152: detail gallery split by device.
-   Mobile (<=760px): horizontal slider kept, one full-width frame
-   (4:3), thin-line indicator overlaid bottom-center, line gap
-   tightened 8px -> 4px, fixed ink tones, no arrows.
-   PC (>=761px): slider removed; images stack large and alternate
-   edges (asymmetric grid). First image keeps the Works List unity
-   (68% of full-bleed width, 5:4, left edge, parallax); title/spec
-   block follows it; later landscape images 68% / 5:4, portrait
-   images 42% / 3:4, sides alternating, 8px vertical gap module.
-   Indicator hidden on PC. */
 .gallery{display:block;position:relative}
 .gallery:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 .g-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}
@@ -576,12 +530,11 @@ main.work{animation:none}
 .g-dots button::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(51,51,51,.25);transition:background .25s ease}
 .g-dots button.active::after{background:rgba(51,51,51,.75)}
 @media (min-width:761px){
-main.work{display:flex;flex-direction:column;gap:8px}
+main.work{flex-direction:column}
 .work .gallery,.work .g-track{display:contents}
-.work .g-dots{display:none}
 .work .g-item{order:var(--ord);position:relative;overflow:hidden;background:#f4f4f4;flex:none}
 .work .g-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.work .g-item-main,.work .g-item-more.g-landscape{width:calc((100% + 2*var(--pad-x))*.68)  /* = --main-img-w of full-bleed width */;aspect-ratio:var(--main-img-ratio)}
+.work .g-item-main,.work .g-item-more.g-landscape{width:calc((100% + 2*var(--pad-x))*.68);aspect-ratio:var(--main-img-ratio)}
 .work .g-item-more.g-portrait{width:calc((100% + 2*var(--pad-x))*.42);aspect-ratio:3/4}
 .work .g-item:nth-child(odd){align-self:flex-start;margin-left:calc(-1*var(--pad-x))}
 .work .g-item:nth-child(even){align-self:flex-end;margin-right:calc(-1*var(--pad-x))}
@@ -591,139 +544,47 @@ main.work{display:flex;flex-direction:column;gap:8px}
 @media (prefers-reduced-motion:reduce){
 .g-dots button::after{transition:none}
 }
-
-/* v153: PC detail first image full-width 16:10 (chosen over 68% 5:4
-   and full-width 5:4). Later images and mobile slider unchanged;
-   Works List unchanged. Per-work crop via --main-pos (build_site.py). */
 @media (min-width:761px){
 .work .g-item-main{width:calc(100% + 2*var(--pad-x));aspect-ratio:16/10;align-self:flex-start;margin-left:calc(-1*var(--pad-x));margin-right:0}
-.work .g-item-main img{object-position:var(--main-pos,center)}
 }
-
-/* v154: Works image gap 2px (reference: GLOBAL WORK foxknit grid,
-   ~2px). Mobile 1-column vertical 8px -> 2px; PC Tile both axes
-   8px -> 2px; PC List touching (0px) -> 2px between cards.
-   Detail-page image gap stays 8px. */
 @media (max-width:760px){
 .works-main .grid{gap:2px}
 .works-main.is-tile .grid{gap:2px}
 }
 @media (min-width:761px){
-.works-main.is-tile .grid{gap:2px}
-.works-main:not(.is-tile) .card{margin-bottom:2px}
 .works-main:not(.is-tile) .card:last-child{margin-bottom:0}
 }
-
-/* v155: mobile detail gallery full-bleed width. Slider extends to
-   screen edges (removes 20px side padding effect); frame height
-   kept as before ((100vw - 40px) * 3/4), so only the width grows.
-   Indicator, swipe, title/body padding unchanged. */
 @media (max-width:760px){
 .work .gallery{margin-left:calc(-1*var(--pad-x));width:calc(100% + 2*var(--pad-x))}
 .g-track .g-item{aspect-ratio:auto;height:calc((100vw - 2*var(--pad-x))*3/4)}
 }
-
-/* v156: PC detail gallery back to horizontal slider (owner request
-   2026-12-19 evening, reverting v152/v153 stack). Top full-bleed
-   16:10 frame slides through all gallery images; no arrows, no
-   next-image peek; thin-line indicator bottom-center, fixed ink
-   tones (same as mobile). Title/spec/PrevNext unchanged below.
-   Mobile unchanged (v155 full-bleed slider). */
 @media (min-width:761px){
-.work .gallery{display:block;position:relative;margin-left:calc(-1*var(--pad-x));width:calc(100% + 2*var(--pad-x))}
-.work .g-track{display:flex}
-.work .g-dots{display:flex}
-.work .g-track .g-item{order:0;flex:0 0 100%;width:auto;aspect-ratio:16/10;align-self:auto;margin:0}
+.work .gallery{margin-left:calc(-1*var(--pad-x))}
 .work .g-item-main img{object-position:var(--main-pos,center)}
 }
-
-/* v157: ink #1a1a1a -> #333333 (dark grey); muted #767676 kept; header inversion unchanged. */
-
-/* v158: mobile body text 1px smaller (owner request 2026-12-19).
-   Latin (EN/IT) 15px -> 14px, Japanese 14px -> 13px, for detail
-   concept/desc, About text and Contact body. Titles, nav, spec,
-   history unchanged; PC unchanged. */
 @media (max-width:760px){
 .work .concept,.work .desc,.about-text,.contact p{font-size:14px}
 :lang(ja) .work .concept,:lang(ja) .work .desc,:lang(ja) .about-text,:lang(ja) .contact p{font-size:13px}
 }
-
-/* v162: PC detail layout restored to v156 (owner request
-   2026-12-19 evening, reverting v159 two-column trial): top
-   full-bleed 16:10 horizontal slider, title/caption/spec below.
-   v157 ink #333, v158 mobile body sizes, v160 PC gaps zero and
-   v161 filters kept. Mobile full-bleed slider unchanged. */
-
-/* v160: PC image gaps zero (owner request 2026-12-19 evening).
-   Works List/Tile 2px -> 0; detail slider gap 0.
-   Mobile unchanged (Works 2px, detail slider). */
 @media (min-width:761px){
 .works-main .grid{gap:0}
 .works-main.is-tile .grid{gap:0}
 .works-main:not(.is-tile) .card{margin-bottom:0}
 .work .g-track{gap:0}
-}
-
-/* v163: PC (>=1201px) HOME left edge aligned to Works image right
-   edge (68% line): --header-col 68vw-52px (pad 40 + gap 12), so
-   nav starts exactly at 68vw. Card title follows via existing
-   --header-col formula, keeping CONTACT left = title left.
-   --nav-gap tightened near 1201px so CONTACT clears the language
-   switch (IT is widest). 761-1200px unchanged: nav is row 2 and
-   starting at 68% would overflow (nav ~330px vs 207px available
-   at 761px). */
-
-/* v165: correction (owner, 2026-12-19 evening): PC detail slider
-   aspect back to 16:10 (v164 5:4 reverted). Indicator only:
-   line centre 8px -> 16px from bottom edge, line longer
-   (28px -> 36px) and thicker (1px -> 2px). Mobile unchanged. */
-@media (min-width:761px){
-.work .g-track .g-item{aspect-ratio:16/10}
 .work .g-dots{bottom:8px}
 .work .g-dots button{width:36px}
 .work .g-dots button::after{height:2px;transform:translateY(-50%)}
-}
-
-/* v166: PC detail slider click zones (owner request 2026-12-19):
-   left 1/8 prev / right 1/8 next / centre lightbox. Cursor only,
-   no arrow UI. Mobile unchanged. */
-@media (min-width:761px){
 .work .gallery[data-zone="left"] .g-track,.work .gallery[data-zone="left"] img{cursor:w-resize}
 .work .gallery[data-zone="right"] .g-track,.work .gallery[data-zone="right"] img{cursor:e-resize}
 .work .gallery[data-zone="center"] .g-track,.work .gallery[data-zone="center"] img{cursor:zoom-in}
-}
-
-/* v167: PC detail slider 16:10 -> 16:9 (owner request 2026-12-19
-   evening, wider/shorter), and detail image starts at the very
-   top of the screen: on detail pages only (header followed by
-   main.work) the header becomes fixed overlay (same position/
-   size, inversion blend kept) instead of sticky-in-flow, and
-   main.work top padding removed, so no header-height push-down.
-   Other pages keep sticky header: header coordinates identical,
-   no jump between pages. Mobile unchanged. */
-@media (min-width:761px){
-.work .g-track .g-item{aspect-ratio:16/9}
 .site-header:has(+ main.work){position:fixed;top:0;left:0;right:0;width:auto}
-main.work{padding-top:0}
 }
-
-/* v168: abolish intermediate header (owner request 2026-12-19
-   evening): two states only. >=761px always the PC header
-   (logo / nav / language row 1, filters row 2); <=760px mobile.
-   In 761-1200px the PC structure scales down with clamp:
-   logo 22->28px, nav/lang 11->13px (continuous with >=1201px
-   values at 1200px), nav gap 8px. --header-col keeps HOME at
-   the Works image right edge (68vw) where it fits, capped so
-   nav + language switch never collide at narrow widths
-   (cap lifts near ~1200px, exact 68% alignment from there).
-   Card title follows the same formula, so CONTACT left =
-   title left holds in this range too. */
 @media (min-width:761px) and (max-width:1200px){
-:root{--nav-gap:8px;--nav-offset:calc(10.8em + 3*var(--nav-gap));--header-col:min(calc(68vw - 52px),calc(100vw - 390px))}
-html:lang(it){--nav-offset:calc(12.5em + 3*var(--nav-gap));--header-col:min(calc(68vw - 52px),calc(100vw - 411px))}
+:root{--nav-gap:8px;--nav-offset:calc(10.8em + 3*var(--nav-gap))}
+html:lang(it){--nav-offset:calc(12.5em + 3*var(--nav-gap))}
 .site-header{grid-template-columns:var(--header-col) minmax(max-content,1fr) auto;grid-template-rows:auto 19px;align-content:start;column-gap:12px;padding:30px 40px 0}
 .site-header .logo{font-size:clamp(22px,2.6vw,28px)}
-.site-header nav{grid-area:1/2;gap:var(--nav-gap);margin:0;justify-self:start}
+.site-header nav{grid-area:1/2;margin:0;justify-self:start}
 .site-header nav a{font-size:clamp(11px,1.1vw,13px);flex:0 0 auto}
 .site-header nav a:nth-child(1){width:3.3em}
 .site-header nav a:nth-child(2){width:3.9em}
@@ -736,18 +597,8 @@ html:lang(it) .site-header nav a:nth-child(3){width:4.9em}
 .site-header .view-toggle{margin-left:min(90px,calc((100vw - 761px)*.15 + 24px))}
 .works-main .card{scroll-margin-top:118px}
 .works-main:not(.is-tile) .card{position:relative}
-.works-main:not(.is-tile) .card-body{flex:none;width:auto;position:absolute;top:0;bottom:auto;left:calc(52px + var(--header-col) + var(--nav-offset));right:var(--pad-x);margin:0;padding:0;font-size:clamp(11px,1.1vw,13px)}
+.works-main:not(.is-tile) .card-body{flex:none;width:auto;position:absolute;top:0;bottom:auto;right:var(--pad-x);margin:0;padding:0;font-size:clamp(11px,1.1vw,13px)}
 }
-
-/* v169: PC detail two-column (owner request 2026-12-19 evening):
-   images uncropped at natural ratio, left edge at screen edge,
-   right edge on the 68% line (HOME left / Works image right),
-   stacked vertically with zero gap; right column title -> lead
-   -> body -> spec, sticky (JS sets top so a taller-than-viewport
-   column sticks at its bottom). Extra space between body and
-   spec. Image starts at very top (fixed header overlay kept).
-   No PC slider/indicator; click-to-enlarge kept. Mobile slider
-   unchanged. */
 @media (min-width:761px){
 main.work{display:grid;grid-template-columns:68% 32%;align-items:start;gap:0;padding:0}
 .work .gallery{grid-column:1;grid-row:1;display:block;position:relative;margin:0;width:100%}
@@ -755,8 +606,8 @@ main.work{display:grid;grid-template-columns:68% 32%;align-items:start;gap:0;pad
 .work .g-track .g-item{flex:none;width:100%;aspect-ratio:auto;height:auto;margin:0;order:0;align-self:auto;background:none}
 .work .g-track .g-item img{position:static;width:100%;height:auto;object-fit:contain;cursor:zoom-in}
 .work .g-dots{display:none}
-.work .work-cols{grid-column:2;grid-row:1;display:block;position:sticky;top:0;margin:0;padding:150px 40px 48px 40px;min-width:0}
-.work .work-text h1{margin-top:0;padding-left:0}
+.work .work-cols{grid-column:2;grid-row:1;position:sticky;margin:0;padding:150px 40px 48px 40px;min-width:0}
+.work .work-text h1{padding-left:0}
 .work .work-text .concept{padding-left:0;margin-bottom:0}
 .work .work-text .desc{margin:18px 0 0;padding-left:0;max-width:none}
 .work .work-cols .spec{margin:40px 0 0;width:100%;max-width:none;table-layout:fixed}
@@ -768,85 +619,20 @@ main.work{display:grid;grid-template-columns:68% 32%;align-items:start;gap:0;pad
 .work .work-cols{padding:130px 24px 40px 24px}
 .work .prevnext{padding-left:24px;padding-right:24px}
 }
-
-/* v170: PC detail right-column text left edge aligns with the
-   right edge of header HOME (owner request 2026-12-19 evening).
-   HOME box = 52px + --header-col + 3.3em of nav font size.
-   Column starts at 68% of main width; padding bridges the gap.
-   At narrow widths where HOME right falls inside the image,
-   keep the previous 40px/24px inset (max()). Works list title
-   keeps CONTACT alignment (not unified: moving it to HOME
-   right would break the CONTACT/title edge). */
 @media (min-width:761px){
-.work .work-cols{padding-left:max(24px,calc(52px + var(--header-col) + 3.3*clamp(11px,1.1vw,13px) - 68vw + 10.2px))}
-}
-@media (min-width:1201px){
-.work .work-cols{padding-left:max(40px,calc(52px + var(--header-col) + 3.3*clamp(13px,.85vw,16px) - 68vw + 10.2px))}
-}
-
-/* v171: PC detail Previous/Next moved into the right column
-   below the spec (owner request 2026-12-19 evening), with a
-   large 120px gap from the spec. Inside the sticky column, so
-   it stays reachable via the JS bottom-stick adjustment.
-   Mobile: prevnext now follows the spec in flow (same order
-   as before visually). */
-@media (min-width:761px){
-.work .work-cols .prevnext{margin:120px 0 0;padding:20px 0 0}
-}
-
-/* v172: prev/next work titles removed (owner request
-   2026-12-19 evening): label only, all languages + mobile. */
-
-/* v173: PC detail Previous/Next fixed at screen bottom
-   (owner request 2026-12-19 evening): text bottom edge 30px
-   from screen bottom = header logo text top edge 30px from
-   screen top (--header-top), vertically symmetric. Left edge
-   on the right-column text line (same formula as v170 title),
-   right edge on the column right inset. Colour-inversion
-   blend like the header so it stays readable over scrolling
-   text/images. Mobile unchanged (in-flow below spec). */
-@media (min-width:761px){
-.work .work-cols .prevnext{position:fixed;bottom:30px;right:40px;left:max(calc(68vw + 24px),calc(62.2px + var(--header-col) + 3.3*clamp(11px,1.1vw,13px)));margin:0;padding:20px 0 0;z-index:40;mix-blend-mode:difference;color:#8a8a8a;border-top-color:#101010}
+.work .work-cols .prevnext{position:fixed;bottom:30px;right:40px;margin:0;padding:20px 0 0;z-index:40;mix-blend-mode:difference;color:#8a8a8a}
 .work .work-cols .prevnext a:hover{color:#fff}
 }
 @media (min-width:761px) and (max-width:1100px){
 .work .work-cols .prevnext{right:24px}
 }
-@media (min-width:1201px){
-.work .work-cols .prevnext{left:max(calc(68vw + 40px),calc(62.2px + var(--header-col) + 3.3*clamp(13px,.85vw,16px)))}
-}
-
-/* v174: prevnext rule lightened (owner: looked darker than before):
-   #101010 under difference blend on white renders #efefef,
-   lighter than the original --line #e4e4e4. Text unchanged. */
-
-/* v175: PC detail image top aligns with Works list first image
-   top (owner request 2026-12-19 evening): Works image starts
-   below the header (measured y=123 at 1440px, 120 at 1024,
-   116 at 800 = header height + 20px grid margin). Detail main
-   gets the same top offset instead of y=0; right-column title
-   starts on the same line (padding-top matched), like Works
-   card titles aligning with image tops. */
 @media (min-width:761px){
 main.work{padding-top:calc(107px + 1.25vw)}
-.work .work-cols{padding-top:calc(107px + 1.25vw)}
 }
 @media (min-width:1201px){
 main.work{padding-top:123px}
 .work .work-cols{padding-top:123px}
 }
-
-/* v176: detail title glyph top aligns with image top (owner:
-   not aligned on PC). v175 double-counted the offset: main
-   padding-top + work-cols padding-top put the title 123px
-   below the image. Now main carries the offset, the sticky
-   column sticks at the same offset (JS reads it), and the
-   h1 is pulled up so the glyph cap top, not the line box,
-   sits on the image-top line (Marcellus cap sits ~4px
-   below the box top at 24px/1.15; -3px is the Optima/
-   Marcellus compromise). Works card titles use the same
-   glyph criterion: line-height unified 1.35, margin -6px
-   (glyph ~0px from image top in Marcellus). */
 @media (min-width:761px){
 .work .work-cols{padding-top:0;top:calc(107px + 1.25vw)}
 .work .work-text h1{margin-top:-3px}
@@ -854,77 +640,13 @@ main.work{padding-top:123px}
 }
 @media (min-width:1201px){
 .work .work-cols{top:123px}
-}
-
-/* v177: HOME right edge on the 68% line (owner request
-   2026-12-19 evening; was HOME left edge). Nav shifts left by
-   HOME box width (3.3em); CONTACT and Works card title shift
-   by the same amount via --header-col, so CONTACT left =
-   title left is preserved. Detail right-column text left edge
-   follows HOME right edge = 68% line (padding 0 where the
-   alignment fits; at narrow capped widths it eases back to
-   the 24px inset). Prev/Next left edge follows the same line. */
-@media (min-width:1201px){
-:root{--header-col:calc(68vw - 52px - 3.3*clamp(13px,.85vw,16px))}
-.work .work-cols{padding-left:0}
-.work .work-cols .prevnext{left:68vw}
-}
-@media (min-width:761px) and (max-width:1200px){
-:root{--header-col:min(calc(68vw - 52px - 3.3*clamp(11px,1.1vw,13px)),calc(100vw - 390px))}
-html:lang(it){--header-col:min(calc(68vw - 52px - 3.3*clamp(11px,1.1vw,13px)),calc(100vw - 411px))}
-.work .work-cols{padding-left:max(0px,min(24px,calc(68vw - 52px - var(--header-col) - 3.3*clamp(11px,1.1vw,13px))))}
-.work .work-cols .prevnext{left:calc(68vw + max(0px,min(24px,calc(68vw - 52px - var(--header-col) - 3.3*clamp(11px,1.1vw,13px)))))}
-}
-/* v177b: Works card title left edge on the same line as the
-   detail title (HOME right edge = 68% line). CONTACT no longer
-   shares the title edge; it stays in the nav flow. */
-@media (min-width:1201px){
-.works-main:not(.is-tile) .card-body{left:68vw}
-}
-@media (min-width:761px) and (max-width:1200px){
-.works-main:not(.is-tile) .card-body{left:calc(68vw + max(0px,min(24px,calc(68vw - 52px - var(--header-col) - 3.3*clamp(11px,1.1vw,13px)))))}
-}
-/* v177c: align to the image frame right edge, not 68vw: with a
-   classic scrollbar the frame sits 10.2px left of 68vw
-   (0.68 x 15px scrollbar, scrollbar-gutter:stable). Nav items
-   equally spaced (equal gaps between boxes): HOME right on
-   the 68% line, CONTACT kept at its v176 position, WORKS and
-   ABOUT distributed between via space-between over the span
-   HOME-left .. CONTACT-right(v176). */
-@media (min-width:1201px){
-:root{--header-col:calc(68vw - 62.2px - 3.3*clamp(13px,.85vw,16px))}
 .site-header nav{width:calc(19*clamp(13px,.85vw,16px) + 3*var(--nav-gap));justify-content:space-between;gap:0}
 html:lang(it) .site-header nav{width:calc(20.85*clamp(13px,.85vw,16px) + 3*var(--nav-gap))}
-.works-main:not(.is-tile) .card-body{left:calc(68vw - 10.2px)}
-.work .work-cols .prevnext{left:calc(68vw - 10.2px)}
 }
 @media (min-width:761px) and (max-width:1200px){
-:root{--header-col:min(calc(68vw - 62.2px - 3.3*clamp(11px,1.1vw,13px)),calc(100vw - 390px))}
-html:lang(it){--header-col:min(calc(68vw - 62.2px - 3.3*clamp(11px,1.1vw,13px)),calc(100vw - 411px))}
 .site-header nav{width:calc(19*clamp(11px,1.1vw,13px) + 24px);justify-content:space-between;gap:0}
 html:lang(it) .site-header nav{width:calc(20.85*clamp(11px,1.1vw,13px) + 24px)}
-.work .work-cols{padding-left:max(0px,min(24px,calc(68vw - 62.2px - var(--header-col) - 3.3*clamp(11px,1.1vw,13px))))}
-.works-main:not(.is-tile) .card-body{left:calc(68vw - 10.2px + max(0px,min(24px,calc(68vw - 62.2px - var(--header-col) - 3.3*clamp(11px,1.1vw,13px)))))}
-.work .work-cols .prevnext{left:calc(68vw - 10.2px + max(0px,min(24px,calc(68vw - 62.2px - var(--header-col) - 3.3*clamp(11px,1.1vw,13px)))))}
 }
-
-/* v178: HOME glyph right edge = image frame right edge,
-   scrollbar-proof (owner: not aligned on his PC). v177c used
-   68vw - 10.2px, assuming a classic 15px scrollbar inside
-   100vw; with overlay scrollbars (or vw excluding the
-   scrollbar) HOME sat ~10px left of the frame, and the
-   glyph sat a further ~2-3px left inside its 3.3em box.
-   Now --header-col is a percentage of the header content
-   box (= body width - 80px padding), so HOME box right =
-   68% of body width = frame right edge in every scrollbar
-   mode: 40 + (68% + 2.4px - 3.3em) + 12 + 3.3em = 68%W.
-   HOME text is right-aligned in its box (justify-content:
-   flex-end) so the glyph right edge, not just the box,
-   lands on the frame line in any font. Card title and
-   Prev/Next left edges are plain 68% of their containing
-   blocks (card / initial containing block = body width).
-   Narrow caps keep their px meaning: 100% - 310px of the
-   content box = W - 390px (IT: W - 411px). */
 @media (min-width:761px){
 .site-header nav a:nth-child(1){justify-content:flex-end}
 }
@@ -937,31 +659,14 @@ html:lang(it) .site-header nav{width:calc(20.85*clamp(11px,1.1vw,13px) + 24px)}
 @media (min-width:761px) and (max-width:1200px){
 :root{--header-col:min(calc(68% + 2.4px - 3.3*clamp(11px,1.1vw,13px)),calc(100% - 310px))}
 html:lang(it){--header-col:min(calc(68% + 2.4px - 3.3*clamp(11px,1.1vw,13px)),calc(100% - 331px))}
-.work .work-cols{padding-left:0}
 .works-main:not(.is-tile) .card-body{left:68%}
 .work .work-cols .prevnext{left:68%}
 }
-
-/* v179: detail text / Works card title / Prev-Next left edge
-   aligns with header WORKS left edge (owner request
-   2026-12-19 evening). Root cause: the equal nav gap was an
-   emergent result of space-between over a fixed nav width
-   with a natural-width CONTACT box, so WORKS left could not
-   be expressed in CSS. Now all four nav boxes are fixed em
-   widths and the equal gap is an explicit variable:
-   WORKS left = 68% line + --nav-equal-gap, and the text
-   column offset is that same gap. Gap sized to match the
-   previous emergent gap (nav-gap + 1 nav-font unit), so
-   CONTACT stays within a few px of its v178 position.
-   Narrow capped widths (HOME cannot reach 68%, WORKS falls
-   inside the image): text offset eases to 0 at the 68%
-   line instead of overlapping the image. */
 @media (min-width:761px){
 .site-header nav a:nth-child(4){width:5.4em}
 html:lang(it) .site-header nav a:nth-child(4){width:5.6em}
 .site-header nav{width:auto;justify-content:flex-start;gap:var(--nav-equal-gap)}
 .work .work-cols{padding-left:var(--text-offset)}
-.works-main:not(.is-tile) .card-body{left:calc(68% + var(--text-offset))}
 .work .work-cols .prevnext{left:calc(68% + var(--text-offset))}
 }
 @media (min-width:1201px){
@@ -970,65 +675,19 @@ html:lang(it) .site-header nav a:nth-child(4){width:5.6em}
 @media (min-width:761px) and (max-width:1200px){
 :root{--nav-font:clamp(11px,1.1vw,13px);--nav-equal-gap:calc(8px + var(--nav-font));--text-offset:min(var(--nav-equal-gap),max(0px,calc(32% - 330px + 4.3*var(--nav-font))))}
 html:lang(it){--text-offset:min(var(--nav-equal-gap),max(0px,calc(32% - 351px + 4.3*var(--nav-font))))}
-}
-/* v179b: detail column padding % resolves against the grid
-   area (32% column), not body width, so the narrow-width
-   offset needs a vw-based form there. */
-@media (min-width:761px) and (max-width:1200px){
 .work .work-cols{padding-left:min(var(--nav-equal-gap),max(0px,calc(32vw - 330px + 4.3*var(--nav-font))))}
 html:lang(it) .work .work-cols{padding-left:min(var(--nav-equal-gap),max(0px,calc(32vw - 351px + 4.3*var(--nav-font))))}
 }
-
-/* v180: Works list card text (title / material / tag) left
-   edge aligns with header CONTACT left edge (owner request
-   2026-12-19 evening). Detail text stays at WORKS left edge
-   (v179). CONTACT left = 68% line + 3 equal gaps + WORKS
-   box (3.9em) + ABOUT box (3.6em); IT boxes are wider
-   (4.3em + 4.9em). At narrow capped widths where HOME
-   cannot reach 68%, the offset eases so card text does
-   not run past the right padding. */
 @media (min-width:761px){
 :root{--card-offset:min(calc(3*var(--nav-equal-gap) + 7.5*var(--nav-font)),calc(32% - 64px))}
 html:lang(it){--card-offset:min(calc(3*var(--nav-equal-gap) + 9.2*var(--nav-font)),calc(32% - 64px))}
 .works-main:not(.is-tile) .card-body{left:calc(68% + var(--card-offset))}
-}
-
-/* v181: PC Prev/Next top rule matches the mobile rule colour
-   (owner request 2026-12-19 evening). Mobile rule is
-   var(--line) #e4e4e4. The PC block carries mix-blend-mode:
-   difference, but inside the animated (transformed) detail
-   column the blend does not invert against the page, so the
-   v173 source #101010 rendered as a near-black line on PC
-   while mobile showed light #e4e4e4. Setting the same
-   #e4e4e4 directly renders identically on both (verified by
-   pixel sampling: PC line row = 228,228,228). */
-@media (min-width:761px){
 .work .work-cols .prevnext{border-top-color:#e4e4e4}
-}
-
-/* v182: PC detail spec block anchored above the Prev/Next rule
-   (owner request 2026-12-19 evening, sketch A=A). The right
-   column becomes a flex column at least one viewport tall
-   (minus its sticky top offset), spec pushed to the bottom
-   with margin-top:auto (40px minimum gap kept under the body
-   text). Column bottom padding = Prev/Next block height
-   (bottom 30 + rule 1 + padding 20 + text 13px*1.7) + 20px,
-   so the spec block bottom sits 20px above the rule — the
-   same 20px as rule-to-Previous/Next text (A=A). Taller
-   content grows the column and the existing JS bottom-stick
-   keeps the spec tail in the same place. Mobile unchanged. */
-@media (min-width:761px){
-.work .work-cols{display:flex;flex-direction:column;min-height:calc(100dvh - (107px + 1.25vw));padding-bottom:calc(30px + 1px + 20px + 22.1px + 20px)}
-.work .work-text{margin-bottom:40px}
-.work .work-cols .spec{margin-top:auto}
+.work .work-cols{flex-direction:column}
 }
 @media (min-width:1201px){
 .work .work-cols{min-height:calc(100dvh - 123px)}
 }
-
-/* v183: revert v182 spec anchoring (owner request 2026-12-19
-   evening, same night). Spec returns to flowing 40px below
-   the body text in the sticky right column. */
 @media (min-width:761px){
 .work .work-cols{display:block;min-height:0;padding-bottom:48px}
 .work .work-text{margin-bottom:0}
@@ -1037,12 +696,6 @@ html:lang(it){--card-offset:min(calc(3*var(--nav-equal-gap) + 9.2*var(--nav-font
 @media (min-width:761px) and (max-width:1100px){
 .work .work-cols{padding-bottom:40px}
 }
-
-/* v184: accessibility pass from the 2026-12-19 instruction sheet.
-   Lightbox close button (visual: quiet x top-right), keyboard
-   focus ring on gallery images, larger dot tap area on mobile
-   (line position unchanged: taller button, container lowered
-   by the same 4px). No layout/colour changes elsewhere. */
 .lightbox-close{position:absolute;top:18px;right:22px;width:44px;height:44px;background:none;border:none;color:#fff;font-size:28px;line-height:1;cursor:pointer;font-family:var(--font)}
 .lightbox-close:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .gallery img:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
