@@ -264,8 +264,7 @@
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);
 })();
 
-// Work detail gallery: horizontal slider on mobile only (v159: PC stacks images);
-// PC right column sticky offset (bottom-stick when taller than viewport).
+// Work detail gallery: horizontal slider on PC and mobile (drag/swipe + indicator).
 (function(){
   var gallery=document.querySelector(".work .gallery");
   if(!gallery)return;
@@ -291,7 +290,6 @@
     dots.forEach(function(d,j){ d.classList.toggle("active",j===i); });
   }
   gallery.addEventListener("keydown",function(e){
-    if(window.matchMedia("(min-width:761px)").matches)return;
     if(e.key==="ArrowRight"){ e.preventDefault(); go(index()+1); }
     else if(e.key==="ArrowLeft"){ e.preventDefault(); go(index()-1); }
   });
@@ -305,7 +303,6 @@
   var dragging=false,startX=0,startScroll=0,moved=0;
   track.addEventListener("pointerdown",function(e){
     if(e.pointerType!=="mouse")return;
-    if(window.matchMedia("(min-width:761px)").matches)return;
     dragging=true; moved=0; startX=e.clientX; startScroll=track.scrollLeft;
     track.classList.add("dragging");
   });
@@ -326,18 +323,3 @@
   sync();
 })();
 
-// PC detail right column: sticky top so the whole column stays
-// reachable (sticks by bottom edge when taller than the viewport).
-(function(){
-  var col=document.querySelector(".work .work-cols");
-  if(!col)return;
-  function setTop(){
-    var hdr=document.querySelector(".site-header");
-    var cap=(hdr?hdr.offsetHeight:103)+20;
-    var top=Math.min(cap,window.innerHeight-col.offsetHeight-24);
-    col.style.setProperty("--sticky-top",top+"px");
-  }
-  window.addEventListener("resize",setTop);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setTop);
-  setTop();
-})();
