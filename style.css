@@ -681,3 +681,13 @@ main.work{column-gap:24px}
 .work .spec th{width:68px}
 .work .work-cols .spec{font-size:13px}
 }
+
+/* v160: PC image gaps zero (owner request 2026-12-19 evening).
+   Works List/Tile 2px -> 0; detail vertical stack 8px -> 0.
+   Mobile unchanged (Works 2px, detail slider). */
+@media (min-width:761px){
+.works-main .grid{gap:0}
+.works-main.is-tile .grid{gap:0}
+.works-main:not(.is-tile) .card{margin-bottom:0}
+.work .g-track{gap:0}
+}
