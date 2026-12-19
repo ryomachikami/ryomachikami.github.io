@@ -855,3 +855,55 @@ main.work{padding-top:123px}
 @media (min-width:1201px){
 .work .work-cols{top:123px}
 }
+
+/* v177: HOME right edge on the 68% line (owner request
+   2026-12-19 evening; was HOME left edge). Nav shifts left by
+   HOME box width (3.3em); CONTACT and Works card title shift
+   by the same amount via --header-col, so CONTACT left =
+   title left is preserved. Detail right-column text left edge
+   follows HOME right edge = 68% line (padding 0 where the
+   alignment fits; at narrow capped widths it eases back to
+   the 24px inset). Prev/Next left edge follows the same line. */
+@media (min-width:1201px){
+:root{--header-col:calc(68vw - 52px - 3.3*clamp(13px,.85vw,16px))}
+.work .work-cols{padding-left:0}
+.work .work-cols .prevnext{left:68vw}
+}
+@media (min-width:761px) and (max-width:1200px){
+:root{--header-col:min(calc(68vw - 52px - 3.3*clamp(11px,1.1vw,13px)),calc(100vw - 390px))}
+html:lang(it){--header-col:min(calc(68vw - 52px - 3.3*clamp(11px,1.1vw,13px)),calc(100vw - 411px))}
+.work .work-cols{padding-left:max(0px,min(24px,calc(68vw - 52px - var(--header-col) - 3.3*clamp(11px,1.1vw,13px))))}
+.work .work-cols .prevnext{left:calc(68vw + max(0px,min(24px,calc(68vw - 52px - var(--header-col) - 3.3*clamp(11px,1.1vw,13px)))))}
+}
+/* v177b: Works card title left edge on the same line as the
+   detail title (HOME right edge = 68% line). CONTACT no longer
+   shares the title edge; it stays in the nav flow. */
+@media (min-width:1201px){
+.works-main:not(.is-tile) .card-body{left:68vw}
+}
+@media (min-width:761px) and (max-width:1200px){
+.works-main:not(.is-tile) .card-body{left:calc(68vw + max(0px,min(24px,calc(68vw - 52px - var(--header-col) - 3.3*clamp(11px,1.1vw,13px)))))}
+}
+/* v177c: align to the image frame right edge, not 68vw: with a
+   classic scrollbar the frame sits 10.2px left of 68vw
+   (0.68 x 15px scrollbar, scrollbar-gutter:stable). Nav items
+   equally spaced (equal gaps between boxes): HOME right on
+   the 68% line, CONTACT kept at its v176 position, WORKS and
+   ABOUT distributed between via space-between over the span
+   HOME-left .. CONTACT-right(v176). */
+@media (min-width:1201px){
+:root{--header-col:calc(68vw - 62.2px - 3.3*clamp(13px,.85vw,16px))}
+.site-header nav{width:calc(19*clamp(13px,.85vw,16px) + 3*var(--nav-gap));justify-content:space-between;gap:0}
+html:lang(it) .site-header nav{width:calc(20.85*clamp(13px,.85vw,16px) + 3*var(--nav-gap))}
+.works-main:not(.is-tile) .card-body{left:calc(68vw - 10.2px)}
+.work .work-cols .prevnext{left:calc(68vw - 10.2px)}
+}
+@media (min-width:761px) and (max-width:1200px){
+:root{--header-col:min(calc(68vw - 62.2px - 3.3*clamp(11px,1.1vw,13px)),calc(100vw - 390px))}
+html:lang(it){--header-col:min(calc(68vw - 62.2px - 3.3*clamp(11px,1.1vw,13px)),calc(100vw - 411px))}
+.site-header nav{width:calc(19*clamp(11px,1.1vw,13px) + 24px);justify-content:space-between;gap:0}
+html:lang(it) .site-header nav{width:calc(20.85*clamp(11px,1.1vw,13px) + 24px)}
+.work .work-cols{padding-left:max(0px,min(24px,calc(68vw - 62.2px - var(--header-col) - 3.3*clamp(11px,1.1vw,13px))))}
+.works-main:not(.is-tile) .card-body{left:calc(68vw - 10.2px + max(0px,min(24px,calc(68vw - 62.2px - var(--header-col) - 3.3*clamp(11px,1.1vw,13px)))))}
+.work .work-cols .prevnext{left:calc(68vw - 10.2px + max(0px,min(24px,calc(68vw - 62.2px - var(--header-col) - 3.3*clamp(11px,1.1vw,13px)))))}
+}
