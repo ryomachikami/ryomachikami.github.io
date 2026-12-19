@@ -806,7 +806,7 @@ main.work{display:grid;grid-template-columns:68% 32%;align-items:start;gap:0;pad
    blend like the header so it stays readable over scrolling
    text/images. Mobile unchanged (in-flow below spec). */
 @media (min-width:761px){
-.work .work-cols .prevnext{position:fixed;bottom:30px;right:40px;left:max(calc(68vw + 24px),calc(62.2px + var(--header-col) + 3.3*clamp(11px,1.1vw,13px)));margin:0;padding:20px 0 0;z-index:40;mix-blend-mode:difference;color:#8a8a8a;border-top-color:#1b1b1b}
+.work .work-cols .prevnext{position:fixed;bottom:30px;right:40px;left:max(calc(68vw + 24px),calc(62.2px + var(--header-col) + 3.3*clamp(11px,1.1vw,13px)));margin:0;padding:20px 0 0;z-index:40;mix-blend-mode:difference;color:#8a8a8a;border-top-color:#101010}
 .work .work-cols .prevnext a:hover{color:#fff}
 }
 @media (min-width:761px) and (max-width:1100px){
@@ -815,3 +815,7 @@ main.work{display:grid;grid-template-columns:68% 32%;align-items:start;gap:0;pad
 @media (min-width:1201px){
 .work .work-cols .prevnext{left:max(calc(68vw + 40px),calc(62.2px + var(--header-col) + 3.3*clamp(13px,.85vw,16px)))}
 }
+
+/* v174: prevnext rule lightened (owner: looked darker than before):
+   #101010 under difference blend on white renders #efefef,
+   lighter than the original --line #e4e4e4. Text unchanged. */
