@@ -768,3 +768,18 @@ main.work{display:grid;grid-template-columns:68% 32%;align-items:start;gap:0;pad
 .work .work-cols{padding:130px 24px 40px 24px}
 .work .prevnext{padding-left:24px;padding-right:24px}
 }
+
+/* v170: PC detail right-column text left edge aligns with the
+   right edge of header HOME (owner request 2026-12-19 evening).
+   HOME box = 52px + --header-col + 3.3em of nav font size.
+   Column starts at 68% of main width; padding bridges the gap.
+   At narrow widths where HOME right falls inside the image,
+   keep the previous 40px/24px inset (max()). Works list title
+   keeps CONTACT alignment (not unified: moving it to HOME
+   right would break the CONTACT/title edge). */
+@media (min-width:761px){
+.work .work-cols{padding-left:max(24px,calc(52px + var(--header-col) + 3.3*clamp(11px,1.1vw,13px) - 68vw + 10.2px))}
+}
+@media (min-width:1201px){
+.work .work-cols{padding-left:max(40px,calc(52px + var(--header-col) + 3.3*clamp(13px,.85vw,16px) - 68vw + 10.2px))}
+}
