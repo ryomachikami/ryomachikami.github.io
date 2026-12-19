@@ -796,3 +796,22 @@ main.work{display:grid;grid-template-columns:68% 32%;align-items:start;gap:0;pad
 
 /* v172: prev/next work titles removed (owner request
    2026-12-19 evening): label only, all languages + mobile. */
+
+/* v173: PC detail Previous/Next fixed at screen bottom
+   (owner request 2026-12-19 evening): text bottom edge 30px
+   from screen bottom = header logo text top edge 30px from
+   screen top (--header-top), vertically symmetric. Left edge
+   on the right-column text line (same formula as v170 title),
+   right edge on the column right inset. Colour-inversion
+   blend like the header so it stays readable over scrolling
+   text/images. Mobile unchanged (in-flow below spec). */
+@media (min-width:761px){
+.work .work-cols .prevnext{position:fixed;bottom:30px;right:40px;left:max(calc(68vw + 24px),calc(62.2px + var(--header-col) + 3.3*clamp(11px,1.1vw,13px)));margin:0;padding:20px 0 0;z-index:40;mix-blend-mode:difference;color:#8a8a8a;border-top-color:#1b1b1b}
+.work .work-cols .prevnext a:hover{color:#fff}
+}
+@media (min-width:761px) and (max-width:1100px){
+.work .work-cols .prevnext{right:24px}
+}
+@media (min-width:1201px){
+.work .work-cols .prevnext{left:max(calc(68vw + 40px),calc(62.2px + var(--header-col) + 3.3*clamp(13px,.85vw,16px)))}
+}
