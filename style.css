@@ -692,3 +692,17 @@ main.work{display:flex;flex-direction:column;gap:8px}
 .work .gallery[data-zone="right"] .g-track,.work .gallery[data-zone="right"] img{cursor:e-resize}
 .work .gallery[data-zone="center"] .g-track,.work .gallery[data-zone="center"] img{cursor:zoom-in}
 }
+
+/* v167: PC detail slider 16:10 -> 16:9 (owner request 2026-12-19
+   evening, wider/shorter), and detail image starts at the very
+   top of the screen: on detail pages only (header followed by
+   main.work) the header becomes fixed overlay (same position/
+   size, inversion blend kept) instead of sticky-in-flow, and
+   main.work top padding removed, so no header-height push-down.
+   Other pages keep sticky header: header coordinates identical,
+   no jump between pages. Mobile unchanged. */
+@media (min-width:761px){
+.work .g-track .g-item{aspect-ratio:16/9}
+.site-header:has(+ main.work){position:fixed;top:0;left:0;right:0;width:auto}
+main.work{padding-top:0}
+}
