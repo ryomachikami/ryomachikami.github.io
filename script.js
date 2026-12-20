@@ -315,7 +315,7 @@
   var items=Array.prototype.slice.call(track.querySelectorAll(".g-item"));
   if(items.length<2)return;
   var dotsBox=gallery.querySelector(".g-dots");
-  var mqPC=window.matchMedia("(min-width:761px)");
+  var mqPC=window.matchMedia("(min-width:1101px)");
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
   var lang=(document.documentElement.lang||"en").slice(0,2);
   var imgWord={en:"Image",ja:"画像",it:"Immagine"}[lang]||"Image";
