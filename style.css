@@ -732,3 +732,11 @@ main.work{display:block;padding:calc(107px + 1.25vw) 0 48px}
 .work .work-cols .prevnext a:hover{color:var(--ink)}
 .work .desc{font-size:clamp(13px,1.6vw,15px)}
 }
+
+/* v189: Works list (PC) title block lowered so its bottom sits
+   one header-height below the image top (owner request
+   2026-12-23, annotated screenshot: block bottom to the red line).
+   Measured at ~1900px: header 128px, block 96px, offset 32px. */
+@media (min-width:761px){
+.works-main:not(.is-tile) .card-body{padding-top:32px}
+}
