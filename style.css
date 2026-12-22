@@ -752,3 +752,14 @@ html:has(.works-main:not(.is-tile)){scroll-snap-type:y proximity}
 @media (min-width:1601px){
 .works-main:not(.is-tile) .card{scroll-margin-top:129px}
 }
+
+/* v191: correction — the title block's TOP (not bottom) sits
+   one header+filters height (A) below the image top
+   (owner clarification 2026-12-23). Title glyph top measured
+   6px inside the padding, hence A+6. */
+@media (min-width:761px){
+.works-main:not(.is-tile) .card-body{padding-top:calc(113px + 1.25vw)}
+}
+@media (min-width:1601px){
+.works-main:not(.is-tile) .card-body{padding-top:135px}
+}
