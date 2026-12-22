@@ -1,36 +1,201 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ryomachikami.com/</loc></url>
-  <url><loc>https://ryomachikami.com/works.html</loc></url>
-  <url><loc>https://ryomachikami.com/about.html</loc></url>
-  <url><loc>https://ryomachikami.com/contact.html</loc></url>
-  <url><loc>https://ryomachikami.com/works/cork-light-toto.html</loc></url>
-  <url><loc>https://ryomachikami.com/works/relief-window.html</loc></url>
-  <url><loc>https://ryomachikami.com/works/axis-stool.html</loc></url>
-  <url><loc>https://ryomachikami.com/works/stock-stool.html</loc></url>
-  <url><loc>https://ryomachikami.com/works/cork-chair-colo.html</loc></url>
-  <url><loc>https://ryomachikami.com/works/mau-100th-symbol.html</loc></url>
-  <url><loc>https://ryomachikami.com/works/gingo.html</loc></url>
-  <url><loc>https://ryomachikami.com/ja/</loc></url>
-  <url><loc>https://ryomachikami.com/ja/works.html</loc></url>
-  <url><loc>https://ryomachikami.com/ja/about.html</loc></url>
-  <url><loc>https://ryomachikami.com/ja/contact.html</loc></url>
-  <url><loc>https://ryomachikami.com/ja/works/cork-light-toto.html</loc></url>
-  <url><loc>https://ryomachikami.com/ja/works/relief-window.html</loc></url>
-  <url><loc>https://ryomachikami.com/ja/works/axis-stool.html</loc></url>
-  <url><loc>https://ryomachikami.com/ja/works/stock-stool.html</loc></url>
-  <url><loc>https://ryomachikami.com/ja/works/cork-chair-colo.html</loc></url>
-  <url><loc>https://ryomachikami.com/ja/works/mau-100th-symbol.html</loc></url>
-  <url><loc>https://ryomachikami.com/ja/works/gingo.html</loc></url>
-  <url><loc>https://ryomachikami.com/it/</loc></url>
-  <url><loc>https://ryomachikami.com/it/works.html</loc></url>
-  <url><loc>https://ryomachikami.com/it/about.html</loc></url>
-  <url><loc>https://ryomachikami.com/it/contact.html</loc></url>
-  <url><loc>https://ryomachikami.com/it/works/cork-light-toto.html</loc></url>
-  <url><loc>https://ryomachikami.com/it/works/relief-window.html</loc></url>
-  <url><loc>https://ryomachikami.com/it/works/axis-stool.html</loc></url>
-  <url><loc>https://ryomachikami.com/it/works/stock-stool.html</loc></url>
-  <url><loc>https://ryomachikami.com/it/works/cork-chair-colo.html</loc></url>
-  <url><loc>https://ryomachikami.com/it/works/mau-100th-symbol.html</loc></url>
-  <url><loc>https://ryomachikami.com/it/works/gingo.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://ryomachikami.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/"/>
+  </url>
+  <url><loc>https://ryomachikami.com/works.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/about.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/about.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/contact.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/works/cork-light-toto.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works/cork-light-toto.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works/cork-light-toto.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works/cork-light-toto.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works/cork-light-toto.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/works/relief-window.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works/relief-window.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works/relief-window.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works/relief-window.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works/relief-window.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/works/axis-stool.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works/axis-stool.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works/axis-stool.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works/axis-stool.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works/axis-stool.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/works/stock-stool.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works/stock-stool.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works/stock-stool.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works/stock-stool.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works/stock-stool.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/works/cork-chair-colo.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works/cork-chair-colo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works/cork-chair-colo.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works/cork-chair-colo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works/cork-chair-colo.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/works/mau-100th-symbol.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works/mau-100th-symbol.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works/mau-100th-symbol.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works/mau-100th-symbol.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works/mau-100th-symbol.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/works/gingo.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works/gingo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works/gingo.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works/gingo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works/gingo.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/"/>
+  </url>
+  <url><loc>https://ryomachikami.com/ja/works.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/ja/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/about.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/about.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/ja/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/contact.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/ja/works/cork-light-toto.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works/cork-light-toto.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works/cork-light-toto.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works/cork-light-toto.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works/cork-light-toto.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/ja/works/relief-window.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works/relief-window.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works/relief-window.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works/relief-window.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works/relief-window.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/ja/works/axis-stool.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works/axis-stool.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works/axis-stool.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works/axis-stool.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works/axis-stool.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/ja/works/stock-stool.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works/stock-stool.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works/stock-stool.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works/stock-stool.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works/stock-stool.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/ja/works/cork-chair-colo.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works/cork-chair-colo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works/cork-chair-colo.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works/cork-chair-colo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works/cork-chair-colo.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/ja/works/mau-100th-symbol.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works/mau-100th-symbol.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works/mau-100th-symbol.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works/mau-100th-symbol.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works/mau-100th-symbol.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/ja/works/gingo.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works/gingo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works/gingo.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works/gingo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works/gingo.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/it/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/"/>
+  </url>
+  <url><loc>https://ryomachikami.com/it/works.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/it/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/about.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/about.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/it/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/contact.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/it/works/cork-light-toto.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works/cork-light-toto.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works/cork-light-toto.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works/cork-light-toto.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works/cork-light-toto.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/it/works/relief-window.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works/relief-window.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works/relief-window.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works/relief-window.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works/relief-window.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/it/works/axis-stool.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works/axis-stool.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works/axis-stool.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works/axis-stool.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works/axis-stool.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/it/works/stock-stool.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works/stock-stool.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works/stock-stool.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works/stock-stool.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works/stock-stool.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/it/works/cork-chair-colo.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works/cork-chair-colo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works/cork-chair-colo.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works/cork-chair-colo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works/cork-chair-colo.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/it/works/mau-100th-symbol.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works/mau-100th-symbol.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works/mau-100th-symbol.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works/mau-100th-symbol.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works/mau-100th-symbol.html"/>
+  </url>
+  <url><loc>https://ryomachikami.com/it/works/gingo.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryomachikami.com/works/gingo.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryomachikami.com/ja/works/gingo.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ryomachikami.com/it/works/gingo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryomachikami.com/works/gingo.html"/>
+  </url>
 </urlset>
