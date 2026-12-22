@@ -763,3 +763,10 @@ html:has(.works-main:not(.is-tile)){scroll-snap-type:y proximity}
 @media (min-width:1601px){
 .works-main:not(.is-tile) .card-body{padding-top:135px}
 }
+
+/* v192: Works list (PC) title block back to image-top alignment
+   (owner request 2026-12-23, reverting v189/v191 lowering).
+   Strong snap assist (script v43) stays. */
+@media (min-width:761px){
+.works-main:not(.is-tile) .card-body{padding-top:0}
+}
