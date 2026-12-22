@@ -740,3 +740,15 @@ main.work{display:block;padding:calc(107px + 1.25vw) 0 48px}
 @media (min-width:761px){
 .works-main:not(.is-tile) .card-body{padding-top:32px}
 }
+
+/* v190: Works list (PC) scroll snap sticks each image top just
+   below the header+filters (A), so the lowered title block never
+   slides under the header. Proximity + snap-stop for a firmer
+   stick; scroll-margin matches the first image's resting top. */
+@media (min-width:761px){
+html:has(.works-main:not(.is-tile)){scroll-snap-type:y proximity}
+.works-main:not(.is-tile) .card{scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:calc(107px + 1.25vw)}
+}
+@media (min-width:1601px){
+.works-main:not(.is-tile) .card{scroll-margin-top:129px}
+}
