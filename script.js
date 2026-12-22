@@ -412,35 +412,3 @@
   run();
 })();
 
-// Works list (PC) strong snap assist (v43, owner request 2026-12-23):
-// CSS proximity alone felt weak; after scrolling stops, pull to the
-// nearest work's image top (just below header+filters) when within
-// 45% of the viewport. Reduced-motion and Tile/mobile excluded.
-(function(){
-  var main=document.querySelector(".works-main");
-  if(!main)return;
-  var mq=window.matchMedia("(min-width:761px)");
-  var rm=window.matchMedia("(prefers-reduced-motion: reduce)");
-  var timer=null,animating=false;
-  function snap(){
-    if(!mq.matches||rm.matches||main.classList.contains("is-tile"))return;
-    var cards=main.querySelectorAll(".card:not([hidden])");
-    var margin=parseFloat(getComputedStyle(cards[0]).scrollMarginTop)||129;
-    var y=window.scrollY,best=null,bestDist=Infinity;
-    cards.forEach(function(c){
-      var target=Math.max(0,c.offsetTop-margin);
-      var d=Math.abs(target-y);
-      if(d<bestDist){bestDist=d;best=target;}
-    });
-    if(best!==null&&bestDist>2&&bestDist<window.innerHeight*0.45){
-      animating=true;
-      window.scrollTo({top:best,behavior:"smooth"});
-      setTimeout(function(){animating=false;},700);
-    }
-  }
-  window.addEventListener("scroll",function(){
-    if(animating)return;
-    clearTimeout(timer);
-    timer=setTimeout(snap,140);
-  },{passive:true});
-})();

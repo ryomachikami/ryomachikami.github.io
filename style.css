@@ -770,3 +770,9 @@ html:has(.works-main:not(.is-tile)){scroll-snap-type:y proximity}
 @media (min-width:761px){
 .works-main:not(.is-tile) .card-body{padding-top:0}
 }
+
+/* v193: Works list (PC) snap back to the original gentle
+   proximity (owner request 2026-12-23, reverting v190/v43). */
+@media (min-width:761px){
+.works-main:not(.is-tile) .card{scroll-snap-stop:normal;scroll-margin-top:118px}
+}
